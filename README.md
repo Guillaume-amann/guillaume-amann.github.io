@@ -35,7 +35,7 @@ assets/js/charts.js     dependency-free SVG line chart with crosshair and toolti
 assets/js/sample-data.js demo data (same NAV as supabase/seed.sql)
 assets/js/mini-dash.js  home-page preview card, computed from the demo data
 assets/img/             web-sized copies of images, covers and icons
-docs/                   original images, PDFs and video
+assets/pdf/             PDFs: CV, research papers, stock pitches (movie in assets/img/)
 ```
 
 The database schema, seed and setup steps live in the AlgoTrading repo under `supabase/`.
@@ -63,7 +63,7 @@ outputs in `../scripts/Quantum/src/results` (read-only). After a new run:
 python3 tools/build_quantum_data.py            # or pass another results folder
 ```
 
-It needs numpy, pandas and matplotlib. `docs/pdf/Quantum.pdf` is a copy of the paper; refresh
+It needs numpy, pandas and matplotlib. `assets/pdf/Quantum.pdf` is a copy of the paper; refresh
 it by hand if the paper changes.
 
 ## Editing

@@ -48,8 +48,8 @@
     const buttons = document.querySelectorAll('[data-cv-lang]');
     const download = document.querySelector('[data-cv-download]');
     const files = {
-      en: { href: 'docs/pdf/ResumeAMANN.pdf', name: 'Guillaume_Amann_CV_EN.pdf', label: 'English résumé' },
-      fr: { href: 'docs/pdf/cvAMANN.pdf', name: 'Guillaume_Amann_CV_FR.pdf', label: 'CV en français' },
+      en: { href: 'assets/pdf/ResumeAMANN.pdf', name: 'Guillaume_Amann_CV_EN.pdf', label: 'English résumé' },
+      fr: { href: 'assets/pdf/cvAMANN.pdf', name: 'Guillaume_Amann_CV_FR.pdf', label: 'CV en français' },
     };
     const select = (lang) => {
       flip.classList.toggle('is-flipped', lang === 'fr');
