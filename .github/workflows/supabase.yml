@@ -56,6 +56,7 @@ jobs:
           version: 3.4.0   # same as local; keep in step when you upgrade the CLI
 
       # --remote=<url> targets that database directly (CLI 3.x defaults to the local stack).
+      # --yes: the CLI asks before changing a hosted database, and a CI run can't answer.
       - name: Apply pending migrations
         run: |
           pw=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["SUPABASE_DB_PASSWORD"], safe=""))')
@@ -64,4 +65,4 @@ jobs:
           echo "::group::Migrations before"
           supabase migration list --remote="$url"
           echo "::endgroup::"
-          supabase db push --remote="$url"
+          supabase db push --remote="$url" --yes
