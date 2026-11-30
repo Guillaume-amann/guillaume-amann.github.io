@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T13:59:56Z",
+  "generated": "2026-11-30T19:26:36Z",
   "sources": [
     {
       "name": "AlgoTrading",
@@ -23,7 +23,7 @@
       ],
       "files": 3,
       "loc": 74,
-      "desc": "Price history and option chains scraped with yfinance.",
+      "desc": "Prices, metadata and option chains from Yahoo Finance, synced daily into Supabase.",
       "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/DataFetching",
       "members": [
         "getStockPrice.py",
@@ -33,13 +33,13 @@
     },
     {
       "id": "Database2",
-      "label": "Data store",
+      "label": "Database2",
       "group": "",
       "kind": "data",
       "langs": [],
       "files": 6,
       "loc": 0,
-      "desc": "CSV history: universe, positions, option chains, optimiser outputs.",
+      "desc": "",
       "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Database2",
       "members": [
         "Call.csv",
@@ -108,7 +108,7 @@
     },
     {
       "id": "Others",
-      "label": "Notebooks",
+      "label": "Others",
       "group": "",
       "kind": "module",
       "langs": [
@@ -117,7 +117,7 @@
       ],
       "files": 5,
       "loc": 1228,
-      "desc": "Exploratory notebooks: Black–Scholes PDE, Ornstein–Uhlenbeck, recommender, 1D CNN.",
+      "desc": "",
       "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Others",
       "members": [
         "6.1 Ornstein-Uhlenbeck process and applications.ipynb",
@@ -237,7 +237,7 @@
     },
     {
       "id": "macOS_scripts",
-      "label": "Automation",
+      "label": "macOS_scripts",
       "group": "",
       "kind": "module",
       "langs": [
@@ -246,7 +246,7 @@
       ],
       "files": 4,
       "loc": 87,
-      "desc": "macOS launchd jobs that check positions and send a morning email.",
+      "desc": "",
       "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/macOS_scripts",
       "members": [
         "checkPositions.sh",
@@ -263,13 +263,12 @@
       "langs": [
         "Python"
       ],
-      "files": 2,
+      "files": 1,
       "loc": 19,
       "desc": "Single-file utilities at the repository root.",
       "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480",
       "members": [
-        "pie_chart.py",
-        "__init__.py"
+        "pie_chart.py"
       ]
     },
     {
