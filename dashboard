@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Inicio Financial</title>
+  <meta name="description" content="Your Inicio Financial account: position value, fund performance, holdings and activity.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000c47">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="assets/css/fund.css">
+</head>
+
+<body class="dashboard-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="global-nav is-static">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Guillaume Amann</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="page1.html">Finance</a></li>
+        <li><a href="page2.html">AI</a></li>
+        <li><a href="quantum.html">Quantum</a></li>
+        <li><a href="algo.html">Programming</a></li>
+        <li><a href="fund.html" aria-current="page">Fund</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="sub-nav">
+    <div class="sub-inner container-wide">
+      <a class="sub-brand wordmark" href="fund.html">Inicio Financial</a>
+      <nav class="sub-links" aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#performance">Performance</a>
+        <a href="#holdings">Holdings</a>
+        <a href="#activity">Activity</a>
+      </nav>
+      <button class="btn btn-sm btn-primary" type="button" id="sign-out">Sign out</button>
+    </div>
+  </div>
+
+  <main id="main" class="dash is-loading" aria-busy="true">
+    <div class="container-wide">
+      <div class="dash-banner" id="preview-banner" hidden>
+        <span class="chip brand">Demo</span>
+        <span>You're looking at sample data.</span>
+        <a class="more" href="fund.html">Sign in to see your own account</a>
+      </div>
+
+      <div class="dash-error card" id="dash-error" role="alert" hidden>
+        <h2>We couldn't load your account.</h2>
+        <p id="dash-error-text"></p>
+        <div class="actions"><button class="btn btn-primary" type="button" id="retry">Try again</button></div>
+      </div>
+
+      <!-- Overview -->
+      <section id="overview" class="dash-section dash-head">
+        <h1 id="greeting">Welcome.</h1>
+        <p class="dash-sub" id="as-of">Loading your account…</p>
+      </section>
+
+      <section class="summary-grid" aria-label="Account summary">
+        <div class="card hero-card">
+          <span class="stat-label">Position value</span>
+          <span class="hero-value" id="kpi-value">—</span>
+          <span class="delta" id="kpi-pnl"></span>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Net invested</span>
+          <span class="stat-value" id="kpi-invested">—</span>
+          <span class="stat-note" id="kpi-invested-note"></span>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">Units held</span>
+          <span class="stat-value" id="kpi-units">—</span>
+          <span class="stat-note" id="kpi-share"></span>
+        </div>
+        <div class="card stat">
+          <span class="stat-label">NAV per unit</span>
+          <span class="stat-value" id="kpi-nav">—</span>
+          <span class="stat-note" id="kpi-nav-note"></span>
+        </div>
+      </section>
+
+      <!-- Performance -->
+      <section id="performance" class="dash-section">
+        <div class="section-row">
+          <h2>Performance</h2>
+          <div class="segmented" role="group" aria-label="Time range" id="range">
+            <button type="button" data-range="1M" aria-pressed="false">1M</button>
+            <button type="button" data-range="3M" aria-pressed="false">3M</button>
+            <button type="button" data-range="6M" aria-pressed="false">6M</button>
+            <button type="button" data-range="YTD" aria-pressed="false">YTD</button>
+            <button type="button" data-range="1Y" aria-pressed="false">1Y</button>
+            <button type="button" data-range="ALL" aria-pressed="true">All</button>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Your position</h3>
+              <p class="chart-sub" id="position-sub"></p>
+            </div>
+            <ul class="legend">
+              <li><span class="key-line" style="--c:var(--series-1)"></span>Position value</li>
+              <li><span class="key-line" style="--c:var(--series-muted)"></span>Net invested</li>
+            </ul>
+          </div>
+          <div id="position-chart" class="chart-box"></div>
+          <p class="empty-note" id="position-empty" hidden>No investments yet. Your position will appear here after your first subscription.</p>
+        </div>
+
+        <div class="perf-grid">
+          <div class="card chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>Fund vs benchmark</h3>
+                <p class="chart-sub">Rebased to 100 at the start of the period</p>
+              </div>
+              <ul class="legend" id="fund-legend">
+                <li><span class="key-line" style="--c:var(--series-1)"></span>Inicio Financial</li>
+                <li><span class="key-line" style="--c:var(--series-muted)"></span><span id="bench-name">Benchmark</span></li>
+              </ul>
+            </div>
+            <div id="fund-chart" class="chart-box"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Fund statistics</h3>
+            <p class="chart-sub" id="stats-sub">Over the selected period</p>
+            <dl class="stat-list">
+              <div><dt>Fund return</dt><dd id="st-ret">—</dd></div>
+              <div><dt id="st-bench-label">Benchmark return</dt><dd id="st-bench">—</dd></div>
+              <div><dt>Volatility <span class="hint">annualised</span></dt><dd id="st-vol">—</dd></div>
+              <div><dt>Max drawdown</dt><dd id="st-dd">—</dd></div>
+              <div><dt>Sharpe ratio</dt><dd id="st-sharpe">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Holdings -->
+      <section id="holdings" class="dash-section">
+        <div class="section-row"><h2>Holdings</h2><p class="chart-sub" id="holdings-sub"></p></div>
+        <div class="holdings-grid">
+          <div class="card">
+            <h3 class="card-title">Positions by weight</h3>
+            <ol class="bars" id="holdings-bars"></ol>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Regional exposure</h3>
+            <div class="segbar" id="region-bar" role="img"></div>
+            <ul class="legend legend-col" id="region-legend"></ul>
+            <dl class="stat-list compact" id="holdings-stats"></dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monthly returns -->
+      <section id="monthly" class="dash-section">
+        <div class="section-row"><h2>Monthly returns</h2><p class="chart-sub">Fund NAV, month end to month end, in %</p></div>
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="heatmap" id="heatmap"></table>
+          </div>
+          <ul class="legend heat-legend" id="heat-legend"></ul>
+        </div>
+      </section>
+
+      <!-- Activity -->
+      <section id="activity" class="dash-section">
+        <div class="section-row"><h2>Activity</h2></div>
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="data-table" id="activity-table">
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col" class="num">Amount</th><th scope="col" class="num">NAV per unit</th><th scope="col" class="num">Units</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="empty-note" id="activity-empty" hidden>No transactions yet.</p>
+        </div>
+      </section>
+
+      <p class="disclaimer">Inicio Financial is a proof of concept by Guillaume Amann. Figures are for illustration only, past performance is not a reliable indicator of future results, and nothing here is investment advice.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <h4>Guillaume Amann</h4>
+          <p>Quantitative finance, statistical learning and software engineering. Imperial College London · ESTP Paris.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="page1.html">Finance</a></li>
+            <li><a href="page2.html">AI</a></li>
+            <li><a href="quantum.html">Quantum</a></li>
+            <li><a href="algo.html">Programming</a></li>
+            <li><a href="fund.html">Inicio Financial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33646196593">+33 6 46 19 65 93</a></li>
+            <li><a class="social-icon" href="https://www.linkedin.com/in/amannguillaume/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.3H2.6V6.1h2.3v7.2ZM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.7 8.2h-2.3V9.8c0-.8 0-1.9-1.2-1.9s-1.3.9-1.3 1.8v3.6H6.3V6.1h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.8Z"/></svg>LinkedIn</a></li>
+            <li><a class="social-icon" href="https://github.com/guillaume-amann" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Guillaume Amann</span>
+        <span>Inicio Financial is a proof of concept. Nothing on this site is investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>
