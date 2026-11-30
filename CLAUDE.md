@@ -9,6 +9,8 @@ client portal. See README.md for the file map and supabase/README.md for the bac
   write SQL in the generated `supabase/migrations/<timestamp>_<name>.sql`. Never edit a migration
   that already exists; `db push` skips files it has already applied. Write idempotent SQL
   (`if not exists`, `create or replace`, `drop policy if exists`) like the init migration.
+- The Supabase CLI is 3.x: `db push`, `migration list`, `migration repair` etc. target the
+  local Docker stack by default. Add `--remote` to act on the hosted project.
 - **Every new table gets Row Level Security** enabled and read-only policies, matching the
   existing ones. No write policies for the public API.
 - **Never put the `service_role` key** in `assets/js/` or anywhere in the site. Only the anon

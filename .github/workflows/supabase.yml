@@ -53,8 +53,9 @@ jobs:
       - name: Link the project
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
 
+      # CLI 3.x targets the local Docker stack by default; --remote means the linked project.
       - name: Show pending migrations
-        run: supabase migration list
+        run: supabase migration list --remote
 
       - name: Apply them
-        run: supabase db push
+        run: supabase db push --remote

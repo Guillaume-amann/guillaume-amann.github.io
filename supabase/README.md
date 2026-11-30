@@ -7,7 +7,8 @@ The website stays 100% static on GitHub Pages; sign-in and data come from Supaba
 
 1. **Create a project** at supabase.com (any region close to your clients, e.g. Frankfurt).
 2. **Create the schema**: from the repo root run `supabase link --project-ref <ref>` then
-   `supabase db push`, which applies every file in [`migrations/`](migrations/).
+   `supabase db push --remote`, which applies every file in [`migrations/`](migrations/).
+   (CLI 3.x commands target the local Docker stack unless you pass `--remote`.)
    (Or paste each migration into **SQL Editor → New query**, oldest first.)
    For demo data, also run [`seed.sql`](seed.sql) in the SQL editor.
 3. **Project Settings → API**: copy the *Project URL* and the *anon public* key into
@@ -27,13 +28,13 @@ supabase migration new add_fee_column     # creates supabase/migrations/<timesta
 # write the SQL, then push to main
 ```
 
-[`.github/workflows/supabase.yml`](../.github/workflows/supabase.yml) runs `supabase db push`
+[`.github/workflows/supabase.yml`](../.github/workflows/supabase.yml) runs `supabase db push --remote`
 whenever a push to `main` touches `supabase/migrations/`. It needs three repository secrets:
 `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` and `SUPABASE_PROJECT_ID`. `seed.sql` is never
 pushed automatically.
 
 If a migration was applied by hand in the SQL editor, record it so CI doesn't run it again:
-`supabase migration repair --status applied <timestamp>`.
+`supabase migration repair --remote --status applied <timestamp>`.
 
 ## Giving someone access
 
