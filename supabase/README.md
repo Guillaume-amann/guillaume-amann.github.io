@@ -29,9 +29,9 @@ supabase migration new add_fee_column     # creates supabase/migrations/<timesta
 ```
 
 [`.github/workflows/supabase.yml`](../.github/workflows/supabase.yml) runs `supabase db push --remote`
-whenever a push to `main` touches `supabase/migrations/`. It needs three repository secrets:
-`SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` and `SUPABASE_PROJECT_ID`. `seed.sql` is never
-pushed automatically.
+whenever a push to `main` touches `supabase/migrations/`. It needs two repository secrets,
+`SUPABASE_DB_PASSWORD` and `SUPABASE_PROJECT_ID`, and connects through the IPv4 session pooler
+(GitHub runners have no IPv6). `seed.sql` is never pushed automatically.
 
 If a migration was applied by hand in the SQL editor, record it so CI doesn't run it again:
 `supabase migration repair --remote --status applied <timestamp>`.

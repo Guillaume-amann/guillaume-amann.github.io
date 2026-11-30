@@ -76,8 +76,8 @@ it by hand if the paper changes.
 
 The map on `algo.html` is not an image: it is drawn in the browser from
 `assets/data/architecture.json`, which `tools/build_architecture.py` generates by reading the
-code of the `AlgoTrading` repository (and its nested `Quantum` and `PortfolioOptimisation`
-repos). Modules, languages, sizes and the links between them (`#include`, Python imports,
+code of the `AlgoTrading` repository (including `PortfolioOptimisation`) and the `Quantum`
+repository nested inside it. Modules, languages, sizes and the links between them (`#include`, Python imports,
 shell scripts that run another module, CSVs read from a data folder) all come from the source.
 
 ```sh

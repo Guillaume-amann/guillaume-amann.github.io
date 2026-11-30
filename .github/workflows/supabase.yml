@@ -4,8 +4,11 @@
 # the project has not recorded yet, so re-runs are harmless. seed.sql is never pushed: it is demo
 # data, and the live project holds real NAVs.
 #
+# GitHub runners have no IPv6, and the project's direct database host is IPv6-only, so this
+# connects through the IPv4 session pooler (port 5432). POOLER_HOST below comes from the
+# dashboard: Connect → Session pooler (or supabase/.temp/pooler-url after `supabase link`).
+#
 # Repository secrets (Settings → Secrets and variables → Actions):
-#   SUPABASE_ACCESS_TOKEN  personal token, supabase.com → Account → Access Tokens
 #   SUPABASE_DB_PASSWORD   database password, Project Settings → Database
 #   SUPABASE_PROJECT_ID    project ref, the <ref> in https://<ref>.supabase.co
 name: Supabase migrations
@@ -25,18 +28,20 @@ concurrency:
   group: supabase-migrations
   cancel-in-progress: false   # never interrupt a migration half-way
 
+env:
+  POOLER_HOST: aws-1-eu-west-2.pooler.supabase.com
+
 jobs:
   migrate:
     runs-on: ubuntu-latest
     env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
     steps:
       - name: Check the secrets are set
         run: |
           missing=""
-          for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_ID; do
+          for v in SUPABASE_DB_PASSWORD SUPABASE_PROJECT_ID; do
             [ -n "${!v}" ] || missing="$missing $v"
           done
           if [ -n "$missing" ]; then
@@ -50,12 +55,13 @@ jobs:
         with:
           version: 3.4.0   # same as local; keep in step when you upgrade the CLI
 
-      - name: Link the project
-        run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
-
-      # CLI 3.x targets the local Docker stack by default; --remote means the linked project.
-      - name: Show pending migrations
-        run: supabase migration list --remote
-
-      - name: Apply them
-        run: supabase db push --remote
+      # --remote=<url> targets that database directly (CLI 3.x defaults to the local stack).
+      - name: Apply pending migrations
+        run: |
+          pw=$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["SUPABASE_DB_PASSWORD"], safe=""))')
+          echo "::add-mask::$pw"
+          url="postgresql://postgres.${SUPABASE_PROJECT_ID}:${pw}@${POOLER_HOST}:5432/postgres"
+          echo "::group::Migrations before"
+          supabase migration list --remote="$url"
+          echo "::endgroup::"
+          supabase db push --remote="$url"
