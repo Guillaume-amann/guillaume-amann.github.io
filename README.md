@@ -38,7 +38,7 @@ assets/img/             web-sized copies of images, covers and icons
 assets/pdf/             PDFs: CV, research papers, stock pitches (movie in assets/img/)
 ```
 
-The database schema, seed and setup steps live in the AlgoTrading repo under `supabase/`.
+The database schema, seed and setup steps live in `supabase/` (see `supabase/README.md`).
 
 ## Run locally
 
@@ -70,5 +70,5 @@ it by hand if the paper changes.
 
 - **Navigation and footer** are repeated in each page. If you change them, change all seven.
 - **Fonts**: San Francisco on Apple devices, Inter elsewhere; Times New Roman is reserved for
-  the Inicio Financial wordmark. `fonts/` (Avenir) is no longer used and can be deleted.
+  the Inicio Financial wordmark.
 - **Colours** are tokens at the top of `site.css` (`--navy-900/800/700` are the brand blues).

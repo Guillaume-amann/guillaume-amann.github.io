@@ -8,7 +8,7 @@ The website stays 100% static on GitHub Pages; sign-in and data come from Supaba
 1. **Create a project** at supabase.com (any region close to your clients, e.g. Frankfurt).
 2. **SQL Editor → New query**: paste and run [`schema.sql`](schema.sql), then [`seed.sql`](seed.sql).
 3. **Project Settings → API**: copy the *Project URL* and the *anon public* key into
-   `guillaume-amann.github.io-main/assets/js/config.js`.
+   `assets/js/config.js`.
    Never use the `service_role` key in the website.
 4. **Authentication → Sign In / Providers → Email**: turn **off** "Allow new users to sign up".
    Accounts are by invitation only.
