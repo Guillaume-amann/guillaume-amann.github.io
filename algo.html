@@ -83,11 +83,11 @@
           <div class="card feature reveal">
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
             <h3>Position management</h3>
-            <p>A <code>Position</code> class tracks the essentials of each holding.</p>
+            <p>Every holding is rebuilt from the trade history stored in Supabase.</p>
             <ul>
-              <li>Ticker, price bought, volume and return.</li>
-              <li>Daily snapshot logged to <code>Positions.csv</code>.</li>
-              <li>Each object maps to its line in the file for easy parsing.</li>
+              <li>Asset, date, units or cash amount, currency and fees.</li>
+              <li>Daily holdings and value in EUR, at each day's exchange rate.</li>
+              <li>Stocks, ETFs, bonds, options and cash, one asset each.</li>
             </ul>
           </div>
           <div class="card feature reveal">

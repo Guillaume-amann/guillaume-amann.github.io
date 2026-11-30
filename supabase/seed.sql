@@ -1,13 +1,14 @@
 -- =============================================================================
 -- Inicio Financial — demo data
--- Run after schema.sql, in the Supabase SQL editor. Re-running replaces the data.
+-- Run after the migrations, in the Supabase SQL editor. Re-running replaces the data.
 --
 -- fund_nav       Illustrative NAV and benchmark: a deterministic random walk on
 --                business days from 2 Jan 2024 to today (base 100), identical to
 --                the website's demo. Replace it with your own track record
 --                whenever you are ready.
 -- fund_holdings  The model portfolio produced by
---                scripts/PortfolioOptimisation (7% cap per line).
+--                AlgoTrading/PortfolioOptimisation (7% cap per line). Its assets
+--                are added to `assets` if missing; existing names are kept.
 -- =============================================================================
 
 -- ---------------------------------------------------------------- NAV history
@@ -53,22 +54,34 @@ from returns;
 
 truncate public.fund_holdings;
 
-insert into public.fund_holdings (ticker, name, region, asset_class, weight) values
-  ('TSLA',        'Tesla',                    'North America', 'Equity',    0.07),
-  ('BRK-B',       'Berkshire Hathaway',       'North America', 'Equity',    0.07),
-  ('AAPL',        'Apple',                    'North America', 'Equity',    0.07),
-  ('JPM',         'JPMorgan Chase',           'North America', 'Equity',    0.07),
-  ('E',           'Eni',                      'Europe',        'Equity',    0.07),
-  ('IMBBF',       'Imperial Brands',          'Europe',        'Equity',    0.07),
-  ('DAU0.F',      null,                       'Europe',        'Equity',    0.07),
-  ('1199.HK',     'COSCO Shipping Ports',     'Asia-Pacific',  'Equity',    0.07),
-  ('BATS.L',      'British American Tobacco', 'Europe',        'Equity',    0.07),
-  ('ING',         'ING Groep',                'Europe',        'Equity',    0.07),
-  ('PST.MI',      'Poste Italiane',           'Europe',        'Equity',    0.07),
-  ('MO.BA',       'Altria',                   'North America', 'Equity',    0.07),
-  ('CSF.F',       null,                       'Europe',        'Equity',    0.07),
-  ('MAERSK-B.CO', 'A.P. Møller-Maersk',       'Europe',        'Equity',    0.07),
-  ('NLY-PI',      'Annaly Capital (pref. I)', 'North America', 'Preferred', 0.02);
+with model (symbol, name, region, asset_class, weight) as (values
+  ('TSLA',        'Tesla',                    'North America', 'equity',    0.07),
+  ('BRK-B',       'Berkshire Hathaway',       'North America', 'equity',    0.07),
+  ('AAPL',        'Apple',                    'North America', 'equity',    0.07),
+  ('JPM',         'JPMorgan Chase',           'North America', 'equity',    0.07),
+  ('E',           'Eni',                      'Europe',        'equity',    0.07),
+  ('IMBBF',       'Imperial Brands',          'Europe',        'equity',    0.07),
+  ('DAU0.F',      null,                       'Europe',        'equity',    0.07),
+  ('1199.HK',     'COSCO Shipping Ports',     'Asia-Pacific',  'equity',    0.07),
+  ('BATS.L',      'British American Tobacco', 'Europe',        'equity',    0.07),
+  ('ING',         'ING Groep',                'Europe',        'equity',    0.07),
+  ('PST.MI',      'Poste Italiane',           'Europe',        'equity',    0.07),
+  ('MO.BA',       'Altria',                   'North America', 'equity',    0.07),
+  ('CSF.F',       null,                       'Europe',        'equity',    0.07),
+  ('MAERSK-B.CO', 'A.P. Møller-Maersk',       'Europe',        'equity',    0.07),
+  ('NLY-PI',      'Annaly Capital (pref. I)', 'North America', 'preferred', 0.02)
+),
+asset as (
+  insert into public.assets (symbol, name, region, asset_class)
+  select symbol, name, region, asset_class from model
+  on conflict (symbol) do update
+    set name = coalesce(public.assets.name, excluded.name),
+        region = coalesce(public.assets.region, excluded.region)
+  returning id, symbol
+)
+insert into public.fund_holdings (asset_id, weight)
+select asset.id, model.weight
+from model join asset using (symbol);
 
 -- ---------------------------------------------------------------- existing users
 

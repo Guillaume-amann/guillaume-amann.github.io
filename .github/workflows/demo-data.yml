@@ -1,0 +1,65 @@
+# Refreshes assets/data/demo.json, the real fund NAV, benchmark and holdings that the public
+# preview (dashboard.html?preview=1) and the home-page card show. It reads Supabase after
+# AlgoTrading's Market data workflow (weekdays 22:30 UTC) has published them, and commits the
+# file when it changed. See tools/build_demo_data.py.
+#
+# Uses the repository secrets of supabase.yml: SUPABASE_DB_PASSWORD, SUPABASE_PROJECT_ID.
+name: Demo data
+
+on:
+  schedule:
+    - cron: "45 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit the regenerated JSON
+  pages: write      # ask Pages to rebuild afterwards
+
+concurrency:
+  group: demo-data
+  cancel-in-progress: false
+
+env:
+  SUPABASE_POOLER_HOST: aws-1-eu-west-2.pooler.supabase.com
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: pip install psycopg2-binary
+
+      - name: Build the demo data
+        run: python3 tools/build_demo_data.py
+
+      - name: Commit if it changed
+        id: commit
+        run: |
+          if git diff --quiet -- assets/data/demo.json && git ls-files --error-unmatch assets/data/demo.json >/dev/null 2>&1; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Demo data unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/demo.json
+          git commit -m "Update demo data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Commits pushed with GITHUB_TOKEN do not always start a Pages build; ask for one.
+      - name: Request a Pages build
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"

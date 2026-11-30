@@ -1,6 +1,7 @@
-// Sample data for the demo dashboard (no sign-in, nothing from Supabase).
-// The NAV is a deterministic random walk — illustrative only. The holdings are the
-// model portfolio from scripts/PortfolioOptimisation (7% cap per line).
+// Data for the demo dashboard (no sign-in, no Supabase call from the browser).
+// loadDemoData() shows the fund's real track record from assets/data/demo.json; the
+// deterministic random walk below (same formula as supabase/seed.sql) is its fallback.
+// The fallback holdings are the model portfolio from AlgoTrading/PortfolioOptimisation.
 
 export const MODEL_HOLDINGS = [
   { ticker: 'TSLA', name: 'Tesla', region: 'North America', asset_class: 'Equity', weight: 0.07 },
@@ -49,7 +50,12 @@ export function buildSampleData(today = new Date(), seed = 90) {
     nav.push({ date: iso(d), nav: +fund.toFixed(4), benchmark: +bench.toFixed(4) });
   }
 
-  // Two subscriptions: one at inception, a top-up about a year before the last NAV.
+  return guestAccount(nav, MODEL_HOLDINGS);
+}
+
+// The demo's Guest: two illustrative subscriptions, one at inception and a top-up about a
+// year before the last NAV (the same ones supabase/seed.sql's sign-up trigger creates).
+function guestAccount(nav, holdings) {
   const first = nav[0];
   const lastTime = Date.parse(nav[nav.length - 1].date);
   const topUp = nav.find((p) => Date.parse(p.date) >= lastTime - 365 * 86400000) || first;
@@ -62,7 +68,27 @@ export function buildSampleData(today = new Date(), seed = 90) {
     user: { email: 'guest@example.com' },
     profile: { full_name: 'Guest', company: null, created_at: first.date },
     nav,
-    holdings: MODEL_HOLDINGS,
+    holdings,
     transactions,
   };
+}
+
+// The fund's real NAV, benchmark and holdings, refreshed every weekday from Supabase by
+// .github/workflows/demo-data.yml (tools/build_demo_data.py). Falls back to the random walk
+// above when the file is missing or unreadable (e.g. opened from file://).
+const DEMO_URL = new URL('../data/demo.json', import.meta.url);
+
+export async function loadDemoData(today = new Date()) {
+  try {
+    const res = await fetch(DEMO_URL, { cache: 'no-cache' });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.nav) && data.nav.length > 1) {
+        return guestAccount(data.nav, Array.isArray(data.holdings) && data.holdings.length ? data.holdings : MODEL_HOLDINGS);
+      }
+    }
+  } catch {
+    // fall through to the illustrative data
+  }
+  return buildSampleData(today);
 }

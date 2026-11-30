@@ -8,12 +8,13 @@ so the picture follows the code instead of being a PNG drawn by hand.
     python3 tools/build_architecture.py path/to/tree     # or any other tree
 
 What it detects (nothing is hand-drawn):
-  modules   top-level folders; a nested repo with src/<x>/ + tests/ (Quantum)
-            is split into Quantum/core, Quantum/app, Quantum/tests
+  modules   top-level folders, each laid out as src/core + src/app (+ bin); a
+            nested repo (own .git) with src/<x>/ + tests/ (Quantum) is split
+            into Quantum/core, Quantum/app, Quantum/tests
   language  from file extensions, size in lines of code
   edges     C++ #include "..."  ·  Python import / from ... import  ·
             shell scripts that run another module  ·  source files that read
-            a CSV living in a data folder
+            a CSV living in a data folder, or a data path into another module
   externals yfinance, SciPy, SQLAlchemy, Eigen, MPI ... (see tools/architecture.json)
 
 tools/architecture.json holds the human parts: labels, one-line descriptions,
@@ -122,12 +123,14 @@ def discover(root: Path) -> list[Module]:
         if entry.name.startswith(".") or entry.name in SKIP_DIRS:
             continue
         if entry.is_file():
-            if entry.suffix in LANG:
+            if entry.suffix in LANG and entry.name != "__init__.py":   # the package marker isn't a script
                 loose.files.append(entry)
             continue
+        # Every module uses src/core + src/app, so only a nested repo (Quantum) is split into
+        # one node per part; ordinary modules (Instruments, Models...) stay a single node.
         subs = [d for d in sorted((entry / "src").iterdir()) if d.is_dir() and d.name not in SKIP_DIRS] \
-            if (entry / "src").is_dir() else []
-        if subs and any((d.rglob("*.cpp")) or (d.rglob("*.py")) for d in subs):
+            if (entry / "src").is_dir() and (entry / ".git").exists() else []
+        if subs:
             # a nested repo laid out as src/<part>/ + tests/  ->  one module per part
             for d in subs:
                 m = Module(f"{entry.name}/{d.name}", entry, entry.name, root)
@@ -152,6 +155,8 @@ def discover(root: Path) -> list[Module]:
 # --------------------------------------------------------------------------- edges
 INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"]+)[>"]', re.M)
 PY_IMPORT = re.compile(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+(?:\s*,\s*[\w.]+)*))", re.M)
+# every folder name in a path to a data file, e.g. "Database" and "cache" in "Database/cache/Universe.csv"
+DATA_PATH_DIR = re.compile(r"(?<![\w.-])([A-Za-z_][\w-]*)/(?=[\w./-]*\.(?:csv|json|parquet|db)\b)")
 SH_RUN = re.compile(r"(?:^|[\s(;&|`'\"])(?:\./|/[\w./-]*/)?([\w.-]+(?:/[\w.-]+)*)")
 
 
@@ -223,6 +228,12 @@ def build_edges(mods: list[Module], cfg: dict):
             if f.suffix in {".py", ".cpp", ".cc", ".h", ".hpp", ".sh", ".ml"}:
                 for name in set(re.findall(r"[\w.-]+\.csv", text)):
                     owner = data_name.get(name)
+                    if owner and owner is not m:
+                        link(m.id, owner.id, "data")
+                # ... or a data path into another module's folder, even if the file is generated
+                # (git-ignored, so absent from a fresh checkout), e.g. "Database/cache/Universe.csv"
+                for folder in set(DATA_PATH_DIR.findall(text)):
+                    owner = top.get(folder)
                     if owner and owner is not m:
                         link(m.id, owner.id, "data")
     return edges, ext_used, ids

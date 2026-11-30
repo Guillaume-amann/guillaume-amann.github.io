@@ -22,7 +22,8 @@ export const config = {
   // Annual risk-free rate used for the Sharpe ratio.
   riskFreeRate: 0.02,
 
-  benchmarkLabel: 'Benchmark',
+  // fund_nav.benchmark: iShares Core MSCI World in EUR (AlgoTrading store.BENCHMARK).
+  benchmarkLabel: 'MSCI World',
   currency: 'EUR',
   locale: 'en-GB',
 };

@@ -60,26 +60,58 @@ If a migration was applied by hand in the SQL editor, record it so CI doesn't ru
 | Table | Who can read | Contents |
 |---|---|---|
 | `profiles` | the client themself | name, company |
-| `client_transactions` | the client themself | subscriptions and redemptions (amount, units) |
-| `fund_nav` | any signed-in client | daily NAV per unit (base 100) and benchmark |
-| `fund_holdings` | any signed-in client | current model-portfolio weights |
+| `client_transactions` | the client themself | subscriptions and redemptions (amount in EUR, units) and the asset traded (`asset_id`, the fund by default) |
+| `fund_nav` | any signed-in client | daily NAV per unit (base 100) and the MSCI World benchmark: the Guest demo client's real track record |
+| `fund_holdings` | any signed-in client | the fund's positions at the latest close, one row per `asset_id` |
+| `assets` | any signed-in client | every instrument and its currency: equities, ETFs, the fund itself (`INICIO`), cash (`EUR`, `USD`), exchange rates (`EURUSD=X`), options (underlying, call/put, strike, expiry), bonds (coupon, maturity) |
+| `asset_prices` | any signed-in client | daily bars in the asset's currency: open/high/low/close, adjusted close, volume |
+| `option_quotes` | any signed-in client | option-chain snapshots: last, bid/ask, volume, open interest, implied volatility |
+| `portfolio_trades` | the client themself | the client's trades (one portfolio per client), with the currency of their amount; the Guest demo client owns the AlgoTrading history |
 
 Row Level Security is on for every table and there are no write policies, so the public
 API is read-only. Changes go through the SQL editor, the Table Editor, or a server-side
-script using the `service_role` key.
+script: the AlgoTrading data pipeline connects to the database directly with the database
+password (GitHub secrets of the AlgoTrading repository, or its git-ignored `.env`; never in
+this repository).
 
-## Replacing the demo data with your own
+A client account that owns `portfolio_trades` can't be deleted (`on delete restrict`), so a
+demo account reset never silently erases the track record: move or delete its trades first.
 
-`seed.sql` generates an illustrative NAV identical to the website's demo mode. To publish
-your real track record, load your own series into `fund_nav` (Table Editor → Import CSV with
-columns `date,nav,benchmark`, or upsert from Python with the `service_role` key — for example
-from `scripts/Database/results/`), and your optimiser's latest weights into `fund_holdings`.
-Recompute clients' `units` if you change past NAVs.
+Check constraints keep `assets` consistent: an option must have an underlying, a type, a
+strike and an expiry (`maturity_date`); a bond must have a maturity; coupon fields belong to
+bonds only; a cash asset is named by its currency.
+
+## Where the fund's numbers come from
+
+`seed.sql` generates an illustrative NAV identical to the website's fallback demo, for a
+local or fresh project. In production, AlgoTrading writes them every weekday (its *Market
+data* workflow, see its README):
+
+- `sync_market_data.py` keeps `assets`, `asset_prices` and the exchange rates current;
+- `publish_track_record.py` turns all of the Guest demo client's trades, valued in EUR at
+  each day's rate, into the fund: `fund_nav` (time-weighted, base 100 on the first
+  trade, with the benchmark), the Guest's `client_transactions` (the money actually invested,
+  so its dashboard shows the real value), and `fund_holdings` (today's positions). Every other
+  client's units are recomputed at that NAV, and subscriptions dated before it starts move to
+  its first day.
+
+So don't edit `fund_nav` or `fund_holdings` by hand: the next run replaces them. Record
+trades instead, and the next run reflects them:
+
+```sql
+select public.record_trade('guest@example.com', 'AIR.PA', '2026-12-01', p_amount => 40);        -- or p_quantity => 3
+select public.record_trade('guest@example.com', 'AAPL', '2026-12-01', p_amount => 100, p_currency => 'EUR');
+select public.record_trade('guest@example.com', 'EUR', '2026-12-01', p_quantity => 500);         -- cash deposit
+```
+
+A purchase paid from the portfolio's cash is two trades: the asset (+) and the cash (−); only
+deposits and withdrawals then count as money in or out.
 
 ## Good to know
 
-- **Free-plan projects pause after about a week without activity.** Signed-in dashboards then
-  fail to load until you restore the project from the Supabase dashboard; the demo
-  (`dashboard.html?preview=1`) keeps working because it doesn't touch Supabase.
+- **Free-plan projects pause after about a week without activity.** Signed-in dashboards and
+  the daily AlgoTrading and demo-data workflows then fail until you restore the project from
+  the Supabase dashboard; the demo
+  (`dashboard.html?preview=1`) keeps working because it reads a committed snapshot.
 - The old `postgres/init-sql/setup.sql` contains a password in a comment and is in this repo's
   history. Don't reuse it for Supabase.

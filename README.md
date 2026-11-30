@@ -24,8 +24,10 @@ assets/css/charts.css   chart styles shared by the dashboard and the Quantum pag
 assets/css/quantum.css  Quantum page
 assets/js/site.js       navigation, scroll reveals, CV switcher
 assets/js/quantum.js    Quantum page: bands timeline, energy landscape, answers, noise chart
-assets/data/            Quantum results for the browser (generated, see below)
-tools/build_quantum_data.py  rebuilds assets/data and the home-page Quantum tile
+assets/data/            generated data for the browser: Quantum results, architecture map, demo fund (see below)
+tools/build_quantum_data.py  rebuilds the Quantum data and the home-page Quantum tile
+tools/build_demo_data.py     writes assets/data/demo.json (real fund NAV, benchmark, holdings) from Supabase
+.github/workflows/demo-data.yml  refreshes demo.json every weekday evening
 assets/js/architecture.js  Programming page: draws the architecture map from assets/data/architecture.json
 assets/css/architecture.css  styles for that map
 tools/build_architecture.py  scans the AlgoTrading source and writes assets/data/architecture.json
@@ -38,7 +40,7 @@ assets/js/fund.js       sign-in page
 assets/js/dashboard.js  dashboard: loading and rendering
 assets/js/metrics.js    portfolio maths (returns, volatility, drawdown, Sharpe, monthly returns)
 assets/js/charts.js     dependency-free SVG line chart with crosshair and tooltips
-assets/js/sample-data.js demo data (same NAV as supabase/seed.sql)
+assets/js/sample-data.js demo data: assets/data/demo.json, else a random walk (same NAV as supabase/seed.sql)
 assets/js/mini-dash.js  home-page preview card, computed from the demo data
 assets/img/             web-sized copies of images, covers and icons
 assets/pdf/             PDFs: CV, research papers, stock pitches (movie in assets/img/)
@@ -72,13 +74,23 @@ python3 tools/build_quantum_data.py            # or pass another results folder
 It needs numpy, pandas and matplotlib. `assets/pdf/Quantum.pdf` is a copy of the paper; refresh
 it by hand if the paper changes.
 
+## Demo data (public preview)
+
+`dashboard.html?preview=1` and the home-page card show the fund's real track record without
+sign-in: `assets/data/demo.json` holds the NAV, the MSCI World benchmark and the holdings that
+AlgoTrading publishes to Supabase (its *Market data* workflow, weekdays 22:30 UTC). The
+*Demo data* workflow (`.github/workflows/demo-data.yml`, 23:45 UTC, or *Run workflow*) rebuilds
+the file with `tools/build_demo_data.py` and commits it when it changed. It contains no client
+data: the preview's Guest keeps illustrative €10,000 + €5,000 subscriptions. Without the file
+the preview falls back to the random walk of `sample-data.js`.
+
 ## Architecture map (Programming page)
 
 The map on `algo.html` is not an image: it is drawn in the browser from
 `assets/data/architecture.json`, which `tools/build_architecture.py` generates by reading the
 code of the `AlgoTrading` repository (including `PortfolioOptimisation`) and the `Quantum`
 repository nested inside it. Modules, languages, sizes and the links between them (`#include`, Python imports,
-shell scripts that run another module, CSVs read from a data folder) all come from the source.
+shell scripts that run another module, data files read from another module's folder) all come from the source.
 
 ```sh
 python3 tools/build_architecture.py            # scans ./AlgoTrading, rewrites the JSON

@@ -4,7 +4,7 @@
 
 import { config } from './config.js';
 import { getClient, signOut } from './inicio.js';
-import { buildSampleData } from './sample-data.js';
+import { loadDemoData } from './sample-data.js';
 import { lineChart, attachTip } from './charts.js';
 import { buildTimeline, rangeStartIndex, fundStats, monthlyReturns } from './metrics.js';
 
@@ -52,7 +52,7 @@ async function fetchAll(query) {
 }
 
 async function loadAccount() {
-  if (preview) return { ...buildSampleData(), preview: true };
+  if (preview) return { ...(await loadDemoData()), preview: true };
 
   const sb = getClient();
   if (!sb) {
@@ -74,12 +74,16 @@ async function loadAccount() {
   const [profile, nav, holdings, transactions] = await Promise.all([
     sb.from('profiles').select('full_name, company, created_at').eq('id', user.id).maybeSingle(),
     fetchAll(() => sb.from('fund_nav').select('date, nav, benchmark').order('date')),
-    sb.from('fund_holdings').select('ticker, name, region, asset_class, weight').order('weight', { ascending: false }),
+    sb.from('fund_holdings').select('weight, asset:assets(symbol, name, region, asset_class)').order('weight', { ascending: false }),
     fetchAll(() => sb.from('client_transactions').select('trade_date, type, amount, units').order('trade_date')),
   ]);
   for (const res of [profile, holdings]) if (res.error) throw res.error;
 
-  return { user, profile: profile.data, nav, holdings: holdings.data, transactions, preview: false };
+  // Same shape as the demo's MODEL_HOLDINGS: name, region and class live in `assets`.
+  const lines = holdings.data.map(({ weight, asset }) => ({
+    ticker: asset.symbol, name: asset.name, region: asset.region, asset_class: asset.asset_class, weight,
+  }));
+  return { user, profile: profile.data, nav, holdings: lines, transactions, preview: false };
 }
 
 // ---------------------------------------------------------------- render
@@ -204,6 +208,10 @@ function renderPerformance() {
 
 const REGION_ORDER = ['North America', 'Europe', 'Asia-Pacific'];
 
+// assets.asset_class is a lower-case code ('equity', 'etf'...); the demo data is already labelled.
+const ASSET_CLASS_LABELS = { etf: 'ETF', fx: 'FX' };
+const assetClassLabel = (c) => (c ? ASSET_CLASS_LABELS[c] || c[0].toUpperCase() + c.slice(1) : 'Other');
+
 function renderHoldings() {
   const holdings = (state.account.holdings || []).map((h) => ({ ...h, weight: Number(h.weight) }))
     .sort((a, b) => b.weight - a.weight);
@@ -300,7 +308,10 @@ function renderHoldings() {
   // Concentration stats.
   const top5 = holdings.slice(0, 5).reduce((s, h) => s + h.weight, 0) / total;
   const classes = new Map();
-  holdings.forEach((h) => classes.set(h.asset_class || 'Other', (classes.get(h.asset_class || 'Other') || 0) + h.weight));
+  holdings.forEach((h) => {
+    const label = assetClassLabel(h.asset_class);
+    classes.set(label, (classes.get(label) || 0) + h.weight);
+  });
   const stats = $('holdings-stats');
   stats.replaceChildren();
   const addStat = (dt, dd) => {
@@ -317,7 +328,7 @@ function renderHoldings() {
   addStat('Top five', pctPlain(top5, 1));
   [...classes.entries()].sort((a, b) => b[1] - a[1]).forEach(([c, w]) => addStat(c, pctPlain(w / total, 1)));
 
-  $('holdings-sub').textContent = holdings.length ? `${holdings.length} positions · weights as of the latest rebalance` : 'No holdings published yet';
+  $('holdings-sub').textContent = holdings.length ? `${holdings.length} positions · weights at the latest close` : 'No holdings published yet';
 }
 
 const HEAT = [

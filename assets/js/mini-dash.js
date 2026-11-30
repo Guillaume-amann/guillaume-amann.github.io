@@ -1,13 +1,13 @@
-// Home page: fill the Inicio Financial preview card from the same sample data
+// Home page: fill the Inicio Financial preview card from the same demo data
 // and maths as the demo dashboard, so the numbers always match.
 
 import { config } from './config.js';
-import { buildSampleData } from './sample-data.js';
+import { loadDemoData } from './sample-data.js';
 import { buildTimeline, fundStats, rangeStartIndex } from './metrics.js';
 
 const card = document.querySelector('[data-mini-dash]');
 if (card) {
-  const { nav, transactions } = buildSampleData();
+  const { nav, transactions } = await loadDemoData();
   const rows = buildTimeline(nav, transactions);
   const last = rows[rows.length - 1];
   const pnl = last.value - last.invested;
