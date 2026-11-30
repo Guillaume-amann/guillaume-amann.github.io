@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum Simulator · Guillaume Amann</title>
+  <meta name="description" content="A gate-model quantum computer simulated from scratch in C++ (Eigen, MPI), running QAOA on an electricity-procurement problem — ideal and noisy.">
+  <meta name="theme-color" content="#000c47">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/css/charts.css">
+  <link rel="stylesheet" href="assets/css/quantum.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="global-nav">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Guillaume Amann</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="page1.html">Finance</a></li>
+        <li><a href="page2.html">AI</a></li>
+        <li><a href="quantum.html" aria-current="page">Quantum</a></li>
+        <li><a href="algo.html">Programming</a></li>
+        <li><a href="fund.html">Fund</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow brand">Quantum</span>
+        <h1>A quantum computer, simulated from scratch.</h1>
+        <p class="lede">A gate-model simulator written in C++ on Eigen and MPI, used to run QAOA on a real optimisation problem — buying electricity — first on ideal qubits, then under noise.</p>
+        <div class="stack">
+          <span class="chip brand">C++</span>
+          <span class="chip brand">Eigen</span>
+          <span class="chip brand">MPI</span>
+          <span class="chip">QAOA</span>
+          <span class="chip">QUBO</span>
+          <span class="chip">Kraus noise</span>
+          <span class="chip">CMake</span>
+          <span class="chip">GitHub Actions</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="docs/pdf/Quantum.pdf" target="_blank" rel="noopener">Read the paper</a>
+          <a class="more" href="https://github.com/Guillaume-amann/Quantum" target="_blank" rel="noopener">View the source on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- By the numbers -->
+    <section class="section-tight" style="padding-top:0" aria-label="Key results">
+      <div class="container-wide figures">
+        <div class="figure reveal">
+          <span class="figure-value"><span data-q="qubits">8</span> qubits</span>
+          <span class="figure-label">A <span data-q="states">256</span>-state Hilbert space, one qubit per electricity band.</span>
+        </div>
+        <div class="figure reveal">
+          <span class="figure-value" data-q="pairs">1,000,000</span>
+          <span class="figure-label">Angle pairs scanned on <span data-q="ranks">8</span> MPI ranks in <span data-q="minutes">18</span> minutes.</span>
+        </div>
+        <div class="figure reveal">
+          <span class="figure-value" data-q="cost">€265</span>
+          <span class="figure-label">The cheapest valid plan — exactly the brute-force optimum.</span>
+        </div>
+        <div class="figure reveal">
+          <span class="figure-value" data-q="amp">3.5×</span>
+          <span class="figure-label">More likely to be measured than a random guess.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section class="section section-alt" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The problem</span>
+          <h2 class="headline" id="problem-title">Buy just enough electricity, as cheaply as possible.</h2>
+          <p class="lede">Power is bought in 1 MW bands — nuclear, wind or gas contracts that each run for a few consecutive hours. Choose the bands that cover every hour's demand at the lowest cost, within a <span data-q="budget">€400</span> budget. Each band is one qubit.</p>
+        </div>
+        <div class="card reveal">
+          <div class="chart-head">
+            <div>
+              <h3>Eight bands on offer, four bought</h3>
+              <p class="chart-sub">The optimal plan returned by QAOA</p>
+            </div>
+            <ul class="legend" id="band-legend"></ul>
+          </div>
+          <div class="bands" id="bands" role="group" aria-label="Electricity bands by hour"></div>
+          <p class="bands-verdict" id="bands-verdict"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The method -->
+    <section class="section" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The method</span>
+          <h2 class="headline" id="method-title">From a cost sheet to a quantum circuit.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Write the problem as a QUBO</h3>
+            <p>Cost, plus a penalty for every MW short of (or over) demand, plus a penalty for breaking the budget — all in binary variables.</p>
+            <p class="formula" aria-label="E of x equals the sum of c i x i, plus lambda cov times the sum over hours of d t minus cov t squared, plus lambda bud times the sum of c i x i minus B max, squared">
+              E(<i>x</i>) = Σ<sub><i>i</i></sub> <i>c<sub>i</sub>x<sub>i</sub></i> + λ<sub>cov</sub> Σ<sub><i>t</i></sub> (<i>d<sub>t</sub></i> − cov<sub><i>t</i></sub>)² + λ<sub>bud</sub> (Σ<sub><i>i</i></sub> <i>c<sub>i</sub>x<sub>i</sub></i> − <i>B</i><sub>max</sub>)²
+            </p>
+          </li>
+          <li class="reveal">
+            <h3>Map it to an Ising Hamiltonian</h3>
+            <p>Substituting <i>x<sub>i</sub></i> = (1 − <i>Z<sub>i</sub></i>)/2 gives local fields <i>h<sub>i</sub></i> and couplings <i>J<sub>ij</sub></i>. The budget term couples every pair of qubits, so the circuit genuinely entangles them. Coefficients are rescaled to order one, which never moves the optimum.</p>
+          </li>
+          <li class="reveal">
+            <h3>Run depth-1 QAOA</h3>
+            <p>Hadamards prepare every plan at once; a cost layer of R<sub>z</sub> and R<sub>zz</sub> gates (angle γ) and a mixer of R<sub>x</sub> gates (angle α) then steer probability towards cheap, valid plans.</p>
+          </li>
+          <li class="reveal">
+            <h3>Search the angles in parallel</h3>
+            <p>A <span data-q="grid">1000 × 1000</span> grid over (γ, α), split across MPI ranks; the best pair is found with a single <code>MPI_Allreduce</code> using <code>MINLOC</code>.</p>
+          </li>
+          <li class="reveal">
+            <h3>Sample, then verify</h3>
+            <p><span data-q="shots">100,000</span> shots are drawn from the final state without collapsing it. The cheapest valid shot is checked against brute force over all <span data-q="states">256</span> plans.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Energy landscape -->
+    <section class="section section-alt" aria-labelledby="landscape-title">
+      <div class="container-wide">
+        <div class="section-head">
+          <span class="eyebrow">Results</span>
+          <h2 class="headline" id="landscape-title">The energy landscape.</h2>
+          <p class="lede">The expected cost ⟨H<sub>C</sub>⟩ for every pair of angles. A random guess scores zero; QAOA is looking for the deepest blue.</p>
+        </div>
+        <div class="landscape-grid">
+          <div class="card chart-card reveal">
+            <div class="chart-head">
+              <div>
+                <h3>⟨H<sub>C</sub>⟩ over (γ, α)</h3>
+                <p class="chart-sub" id="landscape-sub">Normalised units</p>
+              </div>
+            </div>
+            <div class="heatmap" id="landscape"></div>
+            <div class="colorbar" aria-hidden="true">
+              <span id="cb-min">−1.12</span>
+              <span class="colorbar-ramp"><span class="colorbar-mid">0</span></span>
+              <span id="cb-max">3.65</span>
+            </div>
+            <p class="colorbar-note">Blue beats a random guess, red does worse, grey matches it. Each side of the scale spans its own extreme. Hover, or focus the chart and use the arrow keys, to read any point.</p>
+          </div>
+          <div class="card reveal">
+            <h3 class="card-title">Best angles</h3>
+            <p class="chart-sub">Grid search on the full resolution</p>
+            <dl class="stat-list">
+              <div><dt>γ*</dt><dd data-q="gamma">0.5346</dd></div>
+              <div><dt>α*</dt><dd data-q="alpha">2.8680</dd></div>
+              <div><dt>Minimum ⟨H<sub>C</sub>⟩</dt><dd data-q="emin">−1.117</dd></div>
+              <div><dt>Grid search</dt><dd data-q="gridtime">1,108 s</dd></div>
+              <div><dt>Brute-force check</dt><dd>Matches ✓</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measured answers -->
+    <section class="section" aria-labelledby="answers-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Results</span>
+          <h2 class="headline" id="answers-title">What the qubits answer.</h2>
+          <p class="lede" id="answers-lede">Measuring the optimised state 100,000 times. The most frequent plans are almost tied — and the optimum leads.</p>
+        </div>
+        <div class="card reveal">
+          <div class="chart-head">
+            <div>
+              <h3>Most frequent answers</h3>
+              <p class="chart-sub">Share of shots for each plan</p>
+            </div>
+            <ul class="legend">
+              <li><span class="key-swatch" style="--c:var(--series-1)"></span>Ideal qubits</li>
+              <li><span class="key-swatch" style="--c:var(--series-muted)"></span><span data-q="noisylabel">1% noise</span></li>
+              <li><span class="key-rule"></span>Random guess</li>
+            </ul>
+          </div>
+          <ol class="answers" id="answers"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Noise -->
+    <section class="section section-alt" aria-labelledby="noise-title">
+      <div class="container-wide">
+        <div class="section-head">
+          <span class="eyebrow">Noise</span>
+          <h2 class="headline" id="noise-title">Real qubits are noisy.</h2>
+          <p class="lede">The same circuit on a density-matrix simulator, with a depolarising channel after every gate — five times stronger on the 28 two-qubit gates. As noise grows, the state forgets the answer.</p>
+        </div>
+        <div class="noise-grid">
+          <div class="card chart-card reveal">
+            <div class="chart-head">
+              <div>
+                <h3>How much of the ideal state survives</h3>
+                <p class="chart-sub">Against the 1-qubit depolarising probability <i>p</i></p>
+              </div>
+              <ul class="legend">
+                <li><span class="key-line" style="--c:var(--series-1)"></span>Fidelity to the ideal state</li>
+                <li><span class="key-line" style="--c:var(--series-2)"></span>Purity</li>
+              </ul>
+            </div>
+            <div id="noise-chart" class="chart-box"></div>
+          </div>
+          <div class="card reveal">
+            <h3 class="card-title">At a glance</h3>
+            <p class="chart-sub">Same angles as the ideal run</p>
+            <dl class="stat-list">
+              <div><dt>Fidelity at <i>p</i> = 1%</dt><dd data-q="fid1">25%</dd></div>
+              <div><dt>Optimum's share at 1%</dt><dd data-q="opt1">0.81%</dd></div>
+              <div><dt>Top answer drifts</dt><dd data-q="drift">at 0.55%</dd></div>
+              <div><dt>Entropy at 5%</dt><dd data-q="entropy">5.52 nats</dd></div>
+            </dl>
+            <p class="stat-foot" data-q="entropynote">The maximum, ln 256 ≈ 5.55 nats, is a fully random state.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering -->
+    <section class="section" aria-labelledby="eng-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Engineering</span>
+          <h2 class="headline" id="eng-title">Built to be trusted.</h2>
+        </div>
+        <div class="module-list">
+          <div class="module reveal"><h3>Gate.h</h3><span class="lang">C++</span><p>Single- and two-qubit gates, and one general way to lift any two-qubit gate onto any pair of qubits.</p></div>
+          <div class="module reveal"><h3>Qbit.h</h3><span class="lang">C++</span><p>Pure state-vector simulator: fast and exact for ideal, noise-free circuits.</p></div>
+          <div class="module reveal"><h3>DensityMatrix.h</h3><span class="lang">C++</span><p>Mixed states: Kraus evolution, partial trace, measurement, entropy, purity and fidelity.</p></div>
+          <div class="module reveal"><h3>NoiseModel.h</h3><span class="lang">C++</span><p>Nine noise channels — bit and phase flips, depolarising, T₁/T₂ relaxation, readout error.</p></div>
+          <div class="module reveal"><h3>Electricity procurement</h3><span class="lang">C++ · MPI</span><p>The QUBO builder, the parallel QAOA search, and its noisy density-matrix counterpart.</p></div>
+          <div class="module reveal"><h3>Quantum kernel</h3><span class="lang">Prototype</span><p>A quantum feature-map kernel for support vector machines, aimed at anomaly detection.</p></div>
+        </div>
+        <div class="grid-2" style="margin-top:40px">
+          <div class="card feature reveal">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3>Tested on every push</h3>
+            <p>GitHub Actions builds the project with CMake on macOS and Ubuntu, with GCC and Clang, and runs four unit-test suites: gates, state vectors, density matrices and noise channels.</p>
+          </div>
+          <div class="card feature reveal">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <h3>Physics checked at runtime</h3>
+            <p>Noise channels are verified complete (Σ K†K = I), density matrices stay Hermitian, and parameters must be physical (T₂ ≤ 2T₁). Scaling up to eight qubits exposed a sign error that made R<sub>x</sub> non-unitary — found and fixed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paper and source -->
+    <section class="section-tight section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Publication</span>
+          <h2 class="headline-sm">Read the work.</h2>
+        </div>
+        <div class="grid-2">
+          <a class="doc-card reveal" href="docs/pdf/Quantum.pdf" target="_blank" rel="noopener">
+            <div class="doc-cover portrait"><img src="assets/img/cover-quantum.jpg" alt="First page of the paper" loading="lazy"></div>
+            <div class="doc-body">
+              <span class="doc-kicker">Paper · 12 pages</span>
+              <h3>Gate-based quantum algorithms for combinatorial optimisation</h3>
+              <p>Simulating QAOA for the bin-packing problem: qubits, gates and entanglement, the QUBO formulation, and a parallel grid search that finds a clear energy minimum and amplifies the target solution.</p>
+              <div class="doc-facts">
+                <span class="chip">QAOA</span>
+                <span class="chip">QUBO</span>
+                <span class="chip">MPI</span>
+              </div>
+              <span class="more">Read the paper</span>
+            </div>
+          </a>
+          <a class="doc-card reveal" href="https://github.com/Guillaume-amann/Quantum" target="_blank" rel="noopener">
+            <div class="doc-cover code" aria-hidden="true">
+              <pre><span class="c">// Electricity_procurement_noise.cpp</span>
+<span class="c">// each entangling gate, then its noise</span>
+rho.apply(Gate::rzz(
+    2 * BEST_GAMMA * H.J[i][j], i, j, n));
+rho.apply_kraus(
+    NoiseModel::depolarising_2q(p2, i, j, n));</pre>
+            </div>
+            <div class="doc-body">
+              <span class="doc-kicker">Source · MIT licence</span>
+              <h3>Guillaume-amann/Quantum</h3>
+              <p>Header-only C++ core, MPI applications, unit tests and continuous integration.</p>
+              <div class="doc-facts">
+                <span class="chip">C++</span>
+                <span class="chip">Eigen</span>
+                <span class="chip">MPI</span>
+              </div>
+              <span class="more">View on GitHub</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Coming soon</span>
+          <h2 class="headline">On the roadmap.</h2>
+        </div>
+        <ul class="roadmap">
+          <li class="reveal"><span class="dot"></span><span>Quantum-kernel matrix from two-qubit feature maps</span><span class="meta">v0.1</span></li>
+          <li class="reveal"><span class="dot"></span><span>Classical dual QP solver to train the quantum SVM</span><span class="meta">v0.1</span></li>
+          <li class="reveal"><span class="dot"></span><span>Anomaly detection on synthetic billing data</span><span class="meta">v0.1</span></li>
+          <li class="reveal"><span class="dot"></span><span>Variational Quantum Eigensolver for Hamiltonian simulation</span><span class="meta">v0.2</span></li>
+          <li class="reveal"><span class="dot"></span><span>Simulated quantum error correction</span><span class="meta">v0.2</span></li>
+          <li class="reveal"><span class="dot"></span><span>Realistic, pulse-level gate calibration</span><span class="meta">v0.2</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <h4>Guillaume Amann</h4>
+          <p>Quantitative finance, statistical learning and software engineering. Imperial College London · ESTP Paris.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="page1.html">Finance</a></li>
+            <li><a href="page2.html">AI</a></li>
+            <li><a href="quantum.html">Quantum</a></li>
+            <li><a href="algo.html">Programming</a></li>
+            <li><a href="fund.html">Inicio Financial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33646196593">+33 6 46 19 65 93</a></li>
+            <li><a class="social-icon" href="https://www.linkedin.com/in/amannguillaume/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.3H2.6V6.1h2.3v7.2ZM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.7 8.2h-2.3V9.8c0-.8 0-1.9-1.2-1.9s-1.3.9-1.3 1.8v3.6H6.3V6.1h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.8Z"/></svg>LinkedIn</a></li>
+            <li><a class="social-icon" href="https://github.com/guillaume-amann" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Guillaume Amann</span>
+        <span>Inicio Financial is a proof of concept. Nothing on this site is investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/quantum.js"></script>
+</body>
+</html>
