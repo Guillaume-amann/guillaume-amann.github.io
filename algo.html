@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/architecture.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -52,10 +53,22 @@
 
     <section style="padding-bottom:clamp(72px,10vw,128px)">
       <div class="container-wide">
-        <div class="media-frame light reveal" style="box-shadow:none;border:1px solid var(--hairline-soft)">
-          <img src="assets/img/architecture.jpg" alt="Architecture diagram: market data feeds Python scrapers, which feed C++ instruments, the portfolio position class, regressors and statistical tests." loading="lazy">
-        </div>
-        <p class="figure-caption">Architecture overview. The full map lives in <code>Overview.pptx</code>.</p>
+        <figure class="arch reveal" id="arch-map" data-src="assets/data/architecture.json" aria-describedby="arch-caption">
+          <ul class="arch-legend" aria-label="Legend">
+            <li><i style="background:#1f4fe0"></i>C++</li>
+            <li><i style="background:#0a8f7a"></i>Python</li>
+            <li><i style="background:#c77d0a"></i>OCaml</li>
+            <li><i style="background:#6e6e73"></i>Bash</li>
+            <li><i style="background:#7a4fd6"></i>Notebook</li>
+            <li><svg viewBox="0 0 30 8" aria-hidden="true"><path d="M0 4h30" stroke="#9a9aa2" stroke-width="1.6"/></svg>includes / imports</li>
+            <li><svg viewBox="0 0 30 8" aria-hidden="true"><path d="M0 4h30" stroke="#9a9aa2" stroke-width="1.6" stroke-dasharray="7 5"/></svg>runs</li>
+            <li><svg viewBox="0 0 30 8" aria-hidden="true"><path d="M0 4h30" stroke="#9a9aa2" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/></svg>reads data</li>
+          </ul>
+          <div class="arch-scroll"><p class="arch-status" role="status">Loading the architecture map…</p></div>
+          <div class="arch-detail" aria-live="polite"><p class="arch-hint">Select a module to see what it uses, what uses it, and where the code lives.</p></div>
+          <p class="arch-stamp"></p>
+        </figure>
+        <p class="figure-caption" id="arch-caption">Architecture map, read from the code: arrows point from a module to what it uses. Hover to trace dependencies, select for details.</p>
       </div>
     </section>
 
@@ -217,5 +230,6 @@
   </footer>
 
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/architecture.js" defer></script>
 </body>
 </html>

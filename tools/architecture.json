@@ -1,0 +1,33 @@
+{
+  "_comment": "Human-written parts of the architecture map. Everything else (files, languages, size, links between modules) is read from the code by build_architecture.py.",
+  "modules": {
+    "Instruments": {"desc": "Stock, bond and option objects, with bond and option pricers and an implied-volatility calculator."},
+    "Models": {"desc": "Black–Scholes–Merton and Heston stochastic volatility."},
+    "Regressors": {"desc": "Log returns, realised volatility and bootstrapped standard deviation."},
+    "Numeric": {"desc": "Numerical derivatives and probability distributions."},
+    "StatTests": {"label": "Statistical tests", "desc": "Normality and significance tests on data and models, built with dune."},
+    "DataFetching": {"label": "Data fetching", "desc": "Price history and option chains scraped with yfinance."},
+    "PortfolioOptimisation": {"label": "Portfolio optimisation", "desc": "Constrained allocation with Sharpe, CVaR and region limits, producing fee-aware rebalancing orders."},
+    "macOS_scripts": {"label": "Automation", "desc": "macOS launchd jobs that check positions and send a morning email."},
+    "Database2": {"label": "Data store", "desc": "CSV history: universe, positions, option chains, optimiser outputs."},
+    "Others": {"label": "Notebooks", "desc": "Exploratory notebooks: Black–Scholes PDE, Ornstein–Uhlenbeck, recommender, 1D CNN."},
+    "Quantum/core": {"label": "Core", "desc": "Gates, qubits, density matrices, Kraus noise channels and the quantum kernel."},
+    "Quantum/app": {"label": "Apps", "desc": "QAOA electricity-procurement runs (ideal and noisy), the simulator driver and a QSVM."},
+    "Quantum/tests": {"label": "Tests", "desc": "Unit tests for gates, qubits, density matrices and noise models."},
+    "(loose scripts)": {"label": "Loose scripts", "desc": "Single-file utilities at the repository root."}
+  },
+  "externals": {
+    "yfinance": "yfinance",
+    "scipy": "SciPy",
+    "sqlalchemy": "SQLAlchemy",
+    "Eigen": "Eigen",
+    "mpi": "MPI"
+  },
+  "external_desc": {
+    "yfinance": "Market data: prices and option chains.",
+    "Eigen": "C++ linear algebra.",
+    "MPI": "Message passing for the simulator.",
+    "SciPy": "Statistics and optimisation.",
+    "SQLAlchemy": "Database access."
+  }
+}

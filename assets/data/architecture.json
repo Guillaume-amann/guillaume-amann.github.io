@@ -1,0 +1,445 @@
+{
+  "generated": "2026-11-30T13:11:32Z",
+  "sources": [
+    {
+      "name": "AlgoTrading",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading",
+      "commit": "6e25b2f"
+    },
+    {
+      "name": "PortfolioOptimisation",
+      "url": "https://github.com/Guillaume-amann/PythonForFinance",
+      "commit": "aaf98ef"
+    },
+    {
+      "name": "Quantum",
+      "url": "https://github.com/Guillaume-amann/Quantum",
+      "commit": "581ac4e"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "DataFetching",
+      "label": "Data fetching",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "Python"
+      ],
+      "files": 3,
+      "loc": 74,
+      "desc": "Price history and option chains scraped with yfinance.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/DataFetching",
+      "members": [
+        "getStockPrice.py",
+        "getStockOption.py",
+        "__init__.py"
+      ]
+    },
+    {
+      "id": "Database2",
+      "label": "Data store",
+      "group": "",
+      "kind": "data",
+      "langs": [],
+      "files": 6,
+      "loc": 0,
+      "desc": "CSV history: universe, positions, option chains, optimiser outputs.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/Database2",
+      "members": [
+        "Call.csv",
+        "Positions.csv",
+        "Put.csv",
+        "Universe.csv",
+        "option_data.csv",
+        "stock_metadata.csv"
+      ]
+    },
+    {
+      "id": "Instruments",
+      "label": "Instruments",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 7,
+      "loc": 474,
+      "desc": "Stock, bond and option objects, with bond and option pricers and an implied-volatility calculator.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/Instruments",
+      "members": [
+        "Options.h",
+        "Stocks.h",
+        "Bonds.h",
+        "IVcalculator.cpp",
+        "optionPricer.cpp",
+        "stockAnalysis.cpp",
+        "bondPricer.cpp"
+      ]
+    },
+    {
+      "id": "Models",
+      "label": "Models",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 2,
+      "loc": 65,
+      "desc": "Black–Scholes–Merton and Heston stochastic volatility.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/Models",
+      "members": [
+        "Heston.h",
+        "BlackScholesMerton.h"
+      ]
+    },
+    {
+      "id": "Numeric",
+      "label": "Numeric",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 2,
+      "loc": 29,
+      "desc": "Numerical derivatives and probability distributions.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/Numeric",
+      "members": [
+        "Derivative.h",
+        "Distributions.h"
+      ]
+    },
+    {
+      "id": "Others",
+      "label": "Notebooks",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "Notebook",
+        "Python"
+      ],
+      "files": 5,
+      "loc": 1228,
+      "desc": "Exploratory notebooks: Black–Scholes PDE, Ornstein–Uhlenbeck, recommender, 1D CNN.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/Others",
+      "members": [
+        "6.1 Ornstein-Uhlenbeck process and applications.ipynb",
+        "2020_09_11_neural_collaborative_filter.ipynb",
+        "Recommendation_System.ipynb",
+        "2.1 Black-Scholes PDE and sparse matrices.ipynb",
+        "1D_CNN.py"
+      ]
+    },
+    {
+      "id": "PortfolioOptimisation",
+      "label": "Portfolio optimisation",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "Python"
+      ],
+      "files": 4,
+      "loc": 684,
+      "desc": "Constrained allocation with Sharpe, CVaR and region limits, producing fee-aware rebalancing orders.",
+      "url": "https://github.com/Guillaume-amann/PythonForFinance/tree/aaf98ef1c2a23a7e4f672f307e5578276af0182a",
+      "members": [
+        "initial_state.py",
+        "optimise_portfolio.py",
+        "portfolio_optimiser.py",
+        "__init__.py"
+      ]
+    },
+    {
+      "id": "Quantum/app",
+      "label": "Apps",
+      "group": "Quantum",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 4,
+      "loc": 1199,
+      "desc": "QAOA electricity-procurement runs (ideal and noisy), the simulator driver and a QSVM.",
+      "url": "https://github.com/Guillaume-amann/Quantum/tree/581ac4ea0bf5f093e7977673afdb384915bbb0b9/src/app",
+      "members": [
+        "src/app/Electricity_procurement.cpp",
+        "src/app/Electricity_procurement_noise.cpp",
+        "src/app/QSVM.cpp",
+        "src/app/QuantumSim.cpp"
+      ]
+    },
+    {
+      "id": "Quantum/core",
+      "label": "Core",
+      "group": "Quantum",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 5,
+      "loc": 1188,
+      "desc": "Gates, qubits, density matrices, Kraus noise channels and the quantum kernel.",
+      "url": "https://github.com/Guillaume-amann/Quantum/tree/581ac4ea0bf5f093e7977673afdb384915bbb0b9/src/core",
+      "members": [
+        "src/core/NoiseModel.h",
+        "src/core/DensityMatrix.h",
+        "src/core/QKernel.h",
+        "src/core/Gate.h",
+        "src/core/Qbit.h"
+      ]
+    },
+    {
+      "id": "Quantum/tests",
+      "label": "Tests",
+      "group": "Quantum",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 4,
+      "loc": 1647,
+      "desc": "Unit tests for gates, qubits, density matrices and noise models.",
+      "url": "https://github.com/Guillaume-amann/Quantum/tree/581ac4ea0bf5f093e7977673afdb384915bbb0b9/tests",
+      "members": [
+        "tests/test_density_matrix.cpp",
+        "tests/test_noisemodel.cpp",
+        "tests/test_gate.cpp",
+        "tests/test_qbit.cpp"
+      ]
+    },
+    {
+      "id": "Regressors",
+      "label": "Regressors",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "C++"
+      ],
+      "files": 1,
+      "loc": 144,
+      "desc": "Log returns, realised volatility and bootstrapped standard deviation.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/Regressors",
+      "members": [
+        "Volatility.h"
+      ]
+    },
+    {
+      "id": "StatTests",
+      "label": "Statistical tests",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "OCaml"
+      ],
+      "files": 2,
+      "loc": 31,
+      "desc": "Normality and significance tests on data and models, built with dune.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/StatTests",
+      "members": [
+        "isnormal.ml",
+        "test.ml"
+      ]
+    },
+    {
+      "id": "macOS_scripts",
+      "label": "Automation",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "Bash",
+        "launchd"
+      ],
+      "files": 4,
+      "loc": 87,
+      "desc": "macOS launchd jobs that check positions and send a morning email.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125/macOS_scripts",
+      "members": [
+        "checkPositions.sh",
+        "com.morningMail.plist",
+        "auto.sh",
+        "com.autocheckPos.plist"
+      ]
+    },
+    {
+      "id": "(loose scripts)",
+      "label": "Loose scripts",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "Python"
+      ],
+      "files": 2,
+      "loc": 19,
+      "desc": "Single-file utilities at the repository root.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/6e25b2f4cb265efddc4958e4a54d7ec52c2a0125",
+      "members": [
+        "pie_chart.py",
+        "__init__.py"
+      ]
+    },
+    {
+      "id": "ext:Eigen",
+      "label": "Eigen",
+      "group": "",
+      "kind": "external",
+      "langs": [],
+      "files": 0,
+      "loc": 0,
+      "desc": "C++ linear algebra.",
+      "url": "",
+      "members": []
+    },
+    {
+      "id": "ext:MPI",
+      "label": "MPI",
+      "group": "",
+      "kind": "external",
+      "langs": [],
+      "files": 0,
+      "loc": 0,
+      "desc": "Message passing for the simulator.",
+      "url": "",
+      "members": []
+    },
+    {
+      "id": "ext:SQLAlchemy",
+      "label": "SQLAlchemy",
+      "group": "",
+      "kind": "external",
+      "langs": [],
+      "files": 0,
+      "loc": 0,
+      "desc": "Database access.",
+      "url": "",
+      "members": []
+    },
+    {
+      "id": "ext:SciPy",
+      "label": "SciPy",
+      "group": "",
+      "kind": "external",
+      "langs": [],
+      "files": 0,
+      "loc": 0,
+      "desc": "Statistics and optimisation.",
+      "url": "",
+      "members": []
+    },
+    {
+      "id": "ext:yfinance",
+      "label": "yfinance",
+      "group": "",
+      "kind": "external",
+      "langs": [],
+      "files": 0,
+      "loc": 0,
+      "desc": "Market data: prices and option chains.",
+      "url": "",
+      "members": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "(loose scripts)",
+      "to": "ext:SQLAlchemy",
+      "kind": "import"
+    },
+    {
+      "from": "DataFetching",
+      "to": "Database2",
+      "kind": "data"
+    },
+    {
+      "from": "DataFetching",
+      "to": "ext:yfinance",
+      "kind": "import"
+    },
+    {
+      "from": "Instruments",
+      "to": "Database2",
+      "kind": "data"
+    },
+    {
+      "from": "Instruments",
+      "to": "Models",
+      "kind": "include"
+    },
+    {
+      "from": "Instruments",
+      "to": "Numeric",
+      "kind": "include"
+    },
+    {
+      "from": "Instruments",
+      "to": "Regressors",
+      "kind": "include"
+    },
+    {
+      "from": "Models",
+      "to": "Numeric",
+      "kind": "include"
+    },
+    {
+      "from": "Others",
+      "to": "ext:yfinance",
+      "kind": "import"
+    },
+    {
+      "from": "PortfolioOptimisation",
+      "to": "DataFetching",
+      "kind": "import"
+    },
+    {
+      "from": "PortfolioOptimisation",
+      "to": "Database2",
+      "kind": "data"
+    },
+    {
+      "from": "PortfolioOptimisation",
+      "to": "ext:SciPy",
+      "kind": "import"
+    },
+    {
+      "from": "PortfolioOptimisation",
+      "to": "ext:yfinance",
+      "kind": "import"
+    },
+    {
+      "from": "Quantum/app",
+      "to": "Quantum/core",
+      "kind": "include"
+    },
+    {
+      "from": "Quantum/app",
+      "to": "ext:MPI",
+      "kind": "import"
+    },
+    {
+      "from": "Quantum/core",
+      "to": "ext:Eigen",
+      "kind": "import"
+    },
+    {
+      "from": "Quantum/tests",
+      "to": "Quantum/core",
+      "kind": "include"
+    },
+    {
+      "from": "macOS_scripts",
+      "to": "Database2",
+      "kind": "data"
+    },
+    {
+      "from": "macOS_scripts",
+      "to": "Instruments",
+      "kind": "run"
+    },
+    {
+      "from": "macOS_scripts",
+      "to": "StatTests",
+      "kind": "run"
+    }
+  ]
+}

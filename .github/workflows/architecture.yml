@@ -1,0 +1,81 @@
+# Rebuilds the architecture map on the Programming page from the source repositories.
+#
+# Runs when this site is pushed, once a day (catches pushes to the source repos), on demand,
+# and when a source repo sends a `architecture-source-updated` dispatch (see README).
+# The result is committed to assets/data/architecture.json, which GitHub Pages then serves.
+name: Architecture map
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - assets/data/architecture.json
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [architecture-source-updated]
+
+permissions:
+  contents: write   # commit the regenerated JSON
+  pages: write      # ask Pages to rebuild afterwards
+
+concurrency:
+  group: architecture-map
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      # The source tree. AlgoTrading records Quantum and PortfolioOptimisation as plain
+      # folders (nested repos), so each is checked out into its place.
+      - name: Check out AlgoTrading
+        uses: actions/checkout@v4
+        with:
+          repository: Guillaume-amann/AlgoTrading
+          path: AlgoTrading
+      - name: Check out Quantum
+        uses: actions/checkout@v4
+        with:
+          repository: Guillaume-amann/Quantum
+          path: AlgoTrading/Quantum
+      - name: Check out PortfolioOptimisation
+        uses: actions/checkout@v4
+        with:
+          repository: Guillaume-amann/PythonForFinance
+          path: AlgoTrading/PortfolioOptimisation
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Build the map data
+        run: python3 tools/build_architecture.py AlgoTrading
+
+      - name: Commit if it changed
+        id: commit
+        run: |
+          if git diff --quiet -- assets/data/architecture.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Architecture unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/architecture.json
+          git commit -m "Update architecture map"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Commits pushed with GITHUB_TOKEN do not always start a Pages build; ask for one.
+      - name: Request a Pages build
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
