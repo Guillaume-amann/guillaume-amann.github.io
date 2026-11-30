@@ -6,13 +6,34 @@ The website stays 100% static on GitHub Pages; sign-in and data come from Supaba
 ## One-time setup (≈10 minutes)
 
 1. **Create a project** at supabase.com (any region close to your clients, e.g. Frankfurt).
-2. **SQL Editor → New query**: paste and run [`schema.sql`](schema.sql), then [`seed.sql`](seed.sql).
+2. **Create the schema**: from the repo root run `supabase link --project-ref <ref>` then
+   `supabase db push`, which applies every file in [`migrations/`](migrations/).
+   (Or paste each migration into **SQL Editor → New query**, oldest first.)
+   For demo data, also run [`seed.sql`](seed.sql) in the SQL editor.
 3. **Project Settings → API**: copy the *Project URL* and the *anon public* key into
    `assets/js/config.js`.
    Never use the `service_role` key in the website.
 4. **Authentication → Sign In / Providers → Email**: turn **off** "Allow new users to sign up".
    Accounts are by invitation only.
 5. **Authentication → URL Configuration**: set *Site URL* to `https://guillaume-amann.github.io`.
+
+## Changing the schema
+
+Never edit a migration that has already been applied: `db push` skips files it has seen.
+Add a new one instead:
+
+```sh
+supabase migration new add_fee_column     # creates supabase/migrations/<timestamp>_add_fee_column.sql
+# write the SQL, then push to main
+```
+
+[`.github/workflows/supabase.yml`](../.github/workflows/supabase.yml) runs `supabase db push`
+whenever a push to `main` touches `supabase/migrations/`. It needs three repository secrets:
+`SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` and `SUPABASE_PROJECT_ID`. `seed.sql` is never
+pushed automatically.
+
+If a migration was applied by hand in the SQL editor, record it so CI doesn't run it again:
+`supabase migration repair --status applied <timestamp>`.
 
 ## Giving someone access
 

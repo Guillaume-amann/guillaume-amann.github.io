@@ -4,7 +4,7 @@
 // Supabase dashboard → Project Settings → API.
 //
 // The anon key is designed to be public. What protects client data is
-// Row Level Security, set up by supabase/schema.sql in the AlgoTrading repo:
+// Row Level Security, set up by the migrations in supabase/migrations/:
 // each signed-in user can only ever read their own profile and transactions.
 //
 // NEVER paste the service_role key here — it bypasses Row Level Security.
