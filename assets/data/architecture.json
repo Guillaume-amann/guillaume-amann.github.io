@@ -1,10 +1,10 @@
 {
-  "generated": "2026-11-30T19:26:36Z",
+  "generated": "2026-11-30T19:59:32Z",
   "sources": [
     {
       "name": "AlgoTrading",
       "url": "https://github.com/Guillaume-amann/AlgoTrading",
-      "commit": "b5cfc2c"
+      "commit": "f57a1c2"
     },
     {
       "name": "Quantum",
@@ -21,33 +21,40 @@
       "langs": [
         "Python"
       ],
-      "files": 3,
-      "loc": 74,
+      "files": 6,
+      "loc": 265,
       "desc": "Prices, metadata and option chains from Yahoo Finance, synced daily into Supabase.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/DataFetching",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/DataFetching",
       "members": [
-        "getStockPrice.py",
-        "getStockOption.py",
-        "__init__.py"
+        "src/app/sync_market_data.py",
+        "src/core/yahoo.py",
+        "__init__.py",
+        "src/__init__.py",
+        "src/app/__init__.py",
+        "src/core/__init__.py"
       ]
     },
     {
-      "id": "Database2",
-      "label": "Database2",
+      "id": "Database",
+      "label": "Database",
       "group": "",
-      "kind": "data",
-      "langs": [],
-      "files": 6,
-      "loc": 0,
-      "desc": "",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Database2",
+      "kind": "module",
+      "langs": [
+        "Python"
+      ],
+      "files": 8,
+      "loc": 572,
+      "desc": "Supabase access layer: assets, daily prices, option chains, trades and fund holdings; exports CSVs for the C++ tools.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/Database",
       "members": [
-        "Call.csv",
-        "Positions.csv",
-        "Put.csv",
-        "Universe.csv",
-        "option_data.csv",
-        "stock_metadata.csv"
+        "src/core/store.py",
+        "src/app/export_cache.py",
+        "src/core/connection.py",
+        "src/app/import_legacy.py",
+        "__init__.py",
+        "src/__init__.py",
+        "src/app/__init__.py",
+        "src/core/__init__.py"
       ]
     },
     {
@@ -59,17 +66,17 @@
         "C++"
       ],
       "files": 7,
-      "loc": 474,
+      "loc": 479,
       "desc": "Stock, bond and option objects, with bond and option pricers and an implied-volatility calculator.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Instruments",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/Instruments",
       "members": [
-        "Options.h",
-        "Stocks.h",
-        "Bonds.h",
-        "IVcalculator.cpp",
-        "optionPricer.cpp",
-        "stockAnalysis.cpp",
-        "bondPricer.cpp"
+        "src/core/Options.h",
+        "src/core/Stocks.h",
+        "src/core/Bonds.h",
+        "src/app/IVcalculator.cpp",
+        "src/app/optionPricer.cpp",
+        "src/app/stockAnalysis.cpp",
+        "src/app/bondPricer.cpp"
       ]
     },
     {
@@ -83,10 +90,10 @@
       "files": 2,
       "loc": 65,
       "desc": "Black–Scholes–Merton and Heston stochastic volatility.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Models",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/Models",
       "members": [
-        "Heston.h",
-        "BlackScholesMerton.h"
+        "src/core/Heston.h",
+        "src/core/BlackScholesMerton.h"
       ]
     },
     {
@@ -100,31 +107,10 @@
       "files": 2,
       "loc": 29,
       "desc": "Numerical derivatives and probability distributions.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Numeric",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/Numeric",
       "members": [
-        "Derivative.h",
-        "Distributions.h"
-      ]
-    },
-    {
-      "id": "Others",
-      "label": "Others",
-      "group": "",
-      "kind": "module",
-      "langs": [
-        "Notebook",
-        "Python"
-      ],
-      "files": 5,
-      "loc": 1228,
-      "desc": "",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Others",
-      "members": [
-        "6.1 Ornstein-Uhlenbeck process and applications.ipynb",
-        "2020_09_11_neural_collaborative_filter.ipynb",
-        "Recommendation_System.ipynb",
-        "2.1 Black-Scholes PDE and sparse matrices.ipynb",
-        "1D_CNN.py"
+        "src/core/Derivative.h",
+        "src/core/Distributions.h"
       ]
     },
     {
@@ -135,15 +121,19 @@
       "langs": [
         "Python"
       ],
-      "files": 4,
-      "loc": 684,
+      "files": 10,
+      "loc": 725,
       "desc": "Constrained allocation with Sharpe, CVaR and region limits, producing fee-aware rebalancing orders.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/PortfolioOptimisation",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/PortfolioOptimisation",
       "members": [
-        "initial_state.py",
-        "optimise_portfolio.py",
-        "portfolio_optimiser.py",
-        "__init__.py"
+        "src/app/optimise_portfolio.py",
+        "src/core/portfolio_optimiser.py",
+        "src/app/initial_state.py",
+        "src/app/publish_track_record.py",
+        "src/core/track_record.py",
+        "src/core/positions.py",
+        "__init__.py",
+        "src/__init__.py"
       ]
     },
     {
@@ -213,9 +203,30 @@
       "files": 1,
       "loc": 144,
       "desc": "Log returns, realised volatility and bootstrapped standard deviation.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/Regressors",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/Regressors",
       "members": [
-        "Volatility.h"
+        "src/core/Volatility.h"
+      ]
+    },
+    {
+      "id": "Roadmap",
+      "label": "Roadmap",
+      "group": "",
+      "kind": "module",
+      "langs": [
+        "Notebook",
+        "Python"
+      ],
+      "files": 5,
+      "loc": 1228,
+      "desc": "Exploratory notebooks: Black–Scholes PDE, Ornstein–Uhlenbeck, recommender, 1D CNN.",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/Roadmap",
+      "members": [
+        "6.1 Ornstein-Uhlenbeck process and applications.ipynb",
+        "2020_09_11_neural_collaborative_filter.ipynb",
+        "Recommendation_System.ipynb",
+        "2.1 Black-Scholes PDE and sparse matrices.ipynb",
+        "1D_CNN.py"
       ]
     },
     {
@@ -229,46 +240,10 @@
       "files": 2,
       "loc": 31,
       "desc": "Normality and significance tests on data and models, built with dune.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/StatTests",
+      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/f57a1c21ee10623b1b4801c068211061ebc842f7/StatTests",
       "members": [
-        "isnormal.ml",
-        "test.ml"
-      ]
-    },
-    {
-      "id": "macOS_scripts",
-      "label": "macOS_scripts",
-      "group": "",
-      "kind": "module",
-      "langs": [
-        "Bash",
-        "launchd"
-      ],
-      "files": 4,
-      "loc": 87,
-      "desc": "",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480/macOS_scripts",
-      "members": [
-        "checkPositions.sh",
-        "com.morningMail.plist",
-        "auto.sh",
-        "com.autocheckPos.plist"
-      ]
-    },
-    {
-      "id": "(loose scripts)",
-      "label": "Loose scripts",
-      "group": "",
-      "kind": "module",
-      "langs": [
-        "Python"
-      ],
-      "files": 1,
-      "loc": 19,
-      "desc": "Single-file utilities at the repository root.",
-      "url": "https://github.com/Guillaume-amann/AlgoTrading/tree/b5cfc2c11a1ac0538fa562ed6030039e694d8480",
-      "members": [
-        "pie_chart.py"
+        "src/core/isnormal.ml",
+        "src/app/test.ml"
       ]
     },
     {
@@ -296,18 +271,6 @@
       "members": []
     },
     {
-      "id": "ext:SQLAlchemy",
-      "label": "SQLAlchemy",
-      "group": "",
-      "kind": "external",
-      "langs": [],
-      "files": 0,
-      "loc": 0,
-      "desc": "Database access.",
-      "url": "",
-      "members": []
-    },
-    {
       "id": "ext:SciPy",
       "label": "SciPy",
       "group": "",
@@ -316,6 +279,18 @@
       "files": 0,
       "loc": 0,
       "desc": "Statistics and optimisation.",
+      "url": "",
+      "members": []
+    },
+    {
+      "id": "ext:psycopg2",
+      "label": "psycopg2",
+      "group": "",
+      "kind": "external",
+      "langs": [],
+      "files": 0,
+      "loc": 0,
+      "desc": "Postgres driver for the Supabase database.",
       "url": "",
       "members": []
     },
@@ -334,14 +309,9 @@
   ],
   "edges": [
     {
-      "from": "(loose scripts)",
-      "to": "ext:SQLAlchemy",
-      "kind": "import"
-    },
-    {
       "from": "DataFetching",
-      "to": "Database2",
-      "kind": "data"
+      "to": "Database",
+      "kind": "import"
     },
     {
       "from": "DataFetching",
@@ -349,8 +319,13 @@
       "kind": "import"
     },
     {
+      "from": "Database",
+      "to": "ext:psycopg2",
+      "kind": "import"
+    },
+    {
       "from": "Instruments",
-      "to": "Database2",
+      "to": "Database",
       "kind": "data"
     },
     {
@@ -374,28 +349,13 @@
       "kind": "include"
     },
     {
-      "from": "Others",
-      "to": "ext:yfinance",
-      "kind": "import"
-    },
-    {
       "from": "PortfolioOptimisation",
-      "to": "DataFetching",
+      "to": "Database",
       "kind": "import"
-    },
-    {
-      "from": "PortfolioOptimisation",
-      "to": "Database2",
-      "kind": "data"
     },
     {
       "from": "PortfolioOptimisation",
       "to": "ext:SciPy",
-      "kind": "import"
-    },
-    {
-      "from": "PortfolioOptimisation",
-      "to": "ext:yfinance",
       "kind": "import"
     },
     {
@@ -419,19 +379,9 @@
       "kind": "include"
     },
     {
-      "from": "macOS_scripts",
-      "to": "Database2",
-      "kind": "data"
-    },
-    {
-      "from": "macOS_scripts",
-      "to": "Instruments",
-      "kind": "run"
-    },
-    {
-      "from": "macOS_scripts",
-      "to": "StatTests",
-      "kind": "run"
+      "from": "Roadmap",
+      "to": "ext:yfinance",
+      "kind": "import"
     }
   ]
 }
