@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio Financial · Client portal</title>
+  <meta name="description" content="Inicio Financial — a proof-of-concept client portal for a personal fund: performance, holdings and activity, personalised for each client.">
+  <meta name="theme-color" content="#000c47">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/css/fund.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="global-nav is-overlay">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Guillaume Amann</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="page1.html">Finance</a></li>
+        <li><a href="page2.html">AI</a></li>
+        <li><a href="quantum.html">Quantum</a></li>
+        <li><a href="algo.html">Programming</a></li>
+        <li><a href="fund.html" aria-current="page">Fund</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="signin">
+    <div class="signin-inner container-wide">
+      <div class="signin-intro">
+        <span class="eyebrow">Client portal · Proof of concept</span>
+        <h1 class="wordmark">Inicio<br>Financial</h1>
+        <p class="lede">A private window onto a personal fund: performance, holdings and every transaction — personalised for each client.</p>
+        <ul class="signin-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Your position, valued at every NAV</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>The fund against its benchmark</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Private by design — row-level security</li>
+        </ul>
+      </div>
+
+      <div class="signin-card">
+        <h2>Sign in</h2>
+        <p class="signin-help">Use the email and password you were given.</p>
+
+        <div class="notice" id="setup-notice" hidden>
+          <strong>Sign-in isn't connected yet.</strong>
+          The Supabase project still needs its URL and key in <code>assets/js/config.js</code>. The demo below works without it.
+        </div>
+
+        <form id="signin-form" novalidate>
+          <div class="field">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder=" " required>
+            <label for="email">Email</label>
+          </div>
+          <div class="field">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required>
+            <label for="password">Password</label>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" id="signin-submit">Sign in</button>
+        </form>
+
+        <div class="signed-in" id="signed-in" hidden>
+          <p>Signed in as <strong id="signed-in-email"></strong></p>
+          <a class="btn btn-primary btn-block" href="dashboard.html">Open your dashboard</a>
+          <button class="btn btn-ghost btn-block" type="button" id="signin-out">Sign out</button>
+        </div>
+
+        <div class="signin-foot">
+          <a class="more" id="demo-link" href="dashboard.html?preview=1">View the demo with sample data</a>
+          <p>No account? Access is by invitation — <a id="request-access" href="https://www.linkedin.com/in/amannguillaume/" target="_blank" rel="noopener">request it on LinkedIn</a>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <h4>Guillaume Amann</h4>
+          <p>Quantitative finance, statistical learning and software engineering. Imperial College London · ESTP Paris.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="page1.html">Finance</a></li>
+            <li><a href="page2.html">AI</a></li>
+            <li><a href="quantum.html">Quantum</a></li>
+            <li><a href="algo.html">Programming</a></li>
+            <li><a href="fund.html">Inicio Financial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33646196593">+33 6 46 19 65 93</a></li>
+            <li><a class="social-icon" href="https://www.linkedin.com/in/amannguillaume/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.3H2.6V6.1h2.3v7.2ZM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.7 8.2h-2.3V9.8c0-.8 0-1.9-1.2-1.9s-1.3.9-1.3 1.8v3.6H6.3V6.1h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.8Z"/></svg>LinkedIn</a></li>
+            <li><a class="social-icon" href="https://github.com/guillaume-amann" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Guillaume Amann</span>
+        <span>Inicio Financial is a proof of concept. Nothing on this site is investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/fund.js"></script>
+</body>
+</html>
