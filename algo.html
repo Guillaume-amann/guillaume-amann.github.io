@@ -1,154 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quant Library</title>
-    <meta name="description" content="Explore advanced financial models and algorithms in our Quant Library. Designed for professionals.">
-    <link rel="icon" type="image/png" sizes="16x16" href="/docs/img/logo.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/docs/img/logo.png">
-    <link rel="apple-touch-icon" href="/docs/img/logo.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quant Library · Guillaume Amann</title>
+  <meta name="description" content="A financial library for position management and analysis in C++, Python and OCaml — pricers, models, portfolio optimisation and a quantum simulator.">
+  <meta name="theme-color" content="#000c47">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 
 <body>
-    <header class="header">
-        <div class="header-top">
-            <a href="index.html" class="brand">Guillaume<br>Amann</a>
-            <button class="hamburger" id="hamburger">
-              <span class="bar"></span>
-              <span class="bar"></span>
-              <span class="bar"></span>
-            </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="global-nav">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Guillaume Amann</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="page1.html">Finance</a></li>
+        <li><a href="page2.html">AI</a></li>
+        <li><a href="quantum.html">Quantum</a></li>
+        <li><a href="algo.html" aria-current="page">Programming</a></li>
+        <li><a href="fund.html">Fund</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow brand">Programming</span>
+        <h1>A quant library, from first principles.</h1>
+        <p class="lede">A library for managing and analysing positions in stocks, bonds and options. Python handles web scraping, OCaml tests data and models for mathematical rigour, and C++ does the heavy lifting — calculus, regression and pricing.</p>
+        <div class="stack">
+          <span class="chip brand">C++</span>
+          <span class="chip brand">Python</span>
+          <span class="chip brand">OCaml</span>
+          <span class="chip">Eigen</span>
+          <span class="chip">MPI</span>
+          <span class="chip">yfinance</span>
+          <span class="chip">launchd</span>
         </div>
-        <nav class="nav" id="nav">
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="page1.html">Finance</a></li>
-                <li><a href="page2.html">AI</a></li>
-                <li><a href="algo.html">Programming</a></li>
+      </div>
+    </section>
+
+    <section style="padding-bottom:clamp(72px,10vw,128px)">
+      <div class="container-wide">
+        <div class="media-frame light reveal" style="box-shadow:none;border:1px solid var(--hairline-soft)">
+          <img src="assets/img/architecture.jpg" alt="Architecture diagram: market data feeds Python scrapers, which feed C++ instruments, the portfolio position class, regressors and statistical tests." loading="lazy">
+        </div>
+        <p class="figure-caption">Architecture overview. The full map lives in <code>Overview.pptx</code>.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-alt">
+      <div class="container-wide">
+        <div class="section-head">
+          <span class="eyebrow">Features</span>
+          <h2 class="headline">Every position, tracked.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card feature reveal">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+            <h3>Position management</h3>
+            <p>A <code>Position</code> class tracks the essentials of each holding.</p>
+            <ul>
+              <li>Ticker, price bought, volume and return.</li>
+              <li>Daily snapshot logged to <code>Positions.csv</code>.</li>
+              <li>Each object maps to its line in the file for easy parsing.</li>
             </ul>
-        </nav>
-    </header>
+          </div>
+          <div class="card feature reveal">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <h3>Return calculations</h3>
+            <p><code>checkPosition</code> computes each position's length and return, then signals buy, hold or sell — a straightforward read on performance.</p>
+          </div>
+          <div class="card feature reveal">
+            <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+            <h3>Data storage</h3>
+            <p>Daily positions are saved as CSV, keeping a clear record of history. Prices, option chains and optimiser outputs are cached alongside.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <main>
-        <h1>Financial Library for Position Management and Analysis</h1>
-        <p>This project provides a financial library designed for managing and analyzing financial positions, 
-            specifically focused on stocks, bonds, and options. The library includes a <code>Position</code> 
-            class to manage and track position attributes, calculate returns, and monitor portfolio performance. 
-            All the web scraping is done via Python. For reasons of mathematical rigor, the programming language 
-            OCaml is used for data and model testing, while C++ is privileged for all the remaining computations 
-            (calculus, regression, etc.).</p>
-    
-        <h2>Features</h2>
-        <ul>
-            <li>
-                <strong>Position Management:</strong>
-                <ul>
-                    <li>Track essential attributes like ticker, price bought, volume, and returns for each position.</li>
-                    <li>Automatically logs daily position data in <code>Portfolio/Positions.csv</code>.</li>
-                    <li>Initializes each <code>Position</code> object with a ticker symbol and corresponding line in <code>Positions.csv</code> for easy data parsing.</li>
-                </ul>
-            </li>
-            <li>
-                <strong>Return Calculations:</strong>
-                <ul>
-                    <li>The <code>checkPosition</code> method calculates the position's length and return, offering a straightforward overview of performance.</li>
-                </ul>
-            </li>
-            <li>
-                <strong>Data Storage:</strong>
-                <ul>
-                    <li>Daily positions are saved in CSV format, ensuring a clear record of historical data.</li>
-                    <li>Filename for positions is set to <code>Portfolio/Positions.csv</code> by default.</li>
-                </ul>
-            </li>
-        </ul>
-    
-        <h2>Project Structure</h2>
-        <p>Feel free to explore the <strong>Overview.pptx</strong> that maps the architecture of the project.</p>
-    
-        <h2>Requirements</h2>
-        <ul>
-            <li>C++ compiler (e.g., GCC)</li>
-            <li>Standard C++ libraries</li>
-            <li>Python 3.13</li>
-            <li><code>yfinance</code> Python library</li>
-        </ul>
-    
-        <h2>macOS Version</h2>
-        <p>If on macOS and want to automate the email alerts, please use the scripts in the <code>macOS_scripts</code> folder. Place the <code>auto.sh</code> file somewhere in <code>Users/username/</code> but neither in Documents nor in Downloads as Apple tends to restrict access to these folders. This might lead to:</p>
-        <ul>
-            <li><code>Unload failed: 5: Input/output error 'Try running launchctl bootout' as root for richer errors.</code></li>
-            <li><code>/bin/bash ... operation not permitted</code> in the error log file if the script eventually loads.</li>
-        </ul>
-    </main>
+    <!-- Modules -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Modules</span>
+          <h2 class="headline">What's inside.</h2>
+        </div>
+        <div class="module-list">
+          <div class="module reveal"><h3>Instruments</h3><span class="lang">C++</span><p>Stock, bond and option objects, with bond and option pricers and an implied-volatility calculator.</p></div>
+          <div class="module reveal"><h3>Models</h3><span class="lang">C++</span><p>Black–Scholes–Merton and Heston stochastic volatility.</p></div>
+          <div class="module reveal"><h3>Regressors</h3><span class="lang">C++</span><p>Log returns, realised volatility and bootstrapped standard deviation.</p></div>
+          <div class="module reveal"><h3>Numeric</h3><span class="lang">C++</span><p>Numerical derivatives and probability distributions.</p></div>
+          <div class="module reveal"><h3>Statistical tests</h3><span class="lang">OCaml</span><p>Normality and significance tests on data and models, built with dune.</p></div>
+          <div class="module reveal"><h3>Data fetching</h3><span class="lang">Python</span><p>Price history and option chains scraped with yfinance.</p></div>
+          <div class="module reveal"><h3>Portfolio optimisation</h3><span class="lang">Python</span><p>Constrained allocation with Sharpe, CVaR and region limits, producing fee-aware rebalancing orders. Its output feeds the <a href="fund.html">Inicio Financial</a> demo.</p></div>
+          <div class="module reveal"><h3>Quantum simulator</h3><span class="lang">C++</span><p>A from-scratch gate-model simulator on Eigen and MPI: QAOA, density matrices, Kraus noise channels and an electricity-procurement QUBO. <a href="quantum.html">See the results</a>.</p></div>
+          <div class="module reveal"><h3>Automation</h3><span class="lang">Bash</span><p>macOS launchd jobs that check positions and send a morning email.</p></div>
+        </div>
+      </div>
+    </section>
 
-    <footer>
-        <h1>Coming soon</h1>
-        <ul>
-            <li>Portfolio -- link Position and Portfolio</li>
-            <li>SABR model</li>
-            <li>add volume as technical indicator to trigger BUY/SELL signals</li>
-            <li>Awesome Oscillator</li>
-            <li>Bollinger Bands Pattern Recognition</li>
-            <li>FROM OU to bond price</li>
-            <li>Ornstein Uhlenbeck model (to price bonds)</li>
-            <li>Epidemiological approach to news propagation in banking (knowing who owns what)</li>
-            <li>1D CNN -- christmas bull, seasonality, bonus period, etc.</li>
-            <li>Hybrid Financial Instrument Recommendation System for Traders
-                <h1>Objective</h1>
-                <p>
-                    To develop a hybrid recommendation system that proposes financial instruments 
-                    (stocks, bonds, ETFs, etc.) based on other traders' performance and risk requirements using both collaborative filtering and content-based techniques.
-                </p>
-                
-                <h1>1. Data Collection</h1>
-                <ul>
-                    <li>Gather historical trading data for various financial instruments with relevant information such as price, volume, return, and risk factors (e.g., volatility, beta).</li>
-                    <li>Collect user profiles containing information about each trader's risk preferences, investment objectives, portfolio allocation, and trading history.</li>
-                </ul>
-                
-                <h1>2. Data Preprocessing</h1>
-                <ul>
-                    <li>Clean and preprocess the collected data to handle missing values, outliers, and inconsistencies.</li>
-                    <li>Normalize the financial instrument data for proper comparison.</li>
-                    <li>Transform user profiles into numerical vectors that can be processed by machine learning algorithms.</li>
-                </ul>
-                
-                <h1>3. Collaborative Filtering</h1>
-                <ul>
-                    <li>Identify similar traders based on their trading behavior, risk preferences, and investment objectives using techniques like cosine similarity or Pearson correlation coefficient.</li>
-                    <li>Recommend financial instruments that have performed well for the most similar traders (k-Nearest Neighbors algorithm can be used).</li>
-                </ul>
-                
-                <h1>4. Content-Based Filtering</h1>
-                <ul>
-                    <li>Analyze the features of each financial instrument to identify patterns and characteristics that might be of interest to a trader (e.g., sector, industry, geographical location, market capitalization, etc.).</li>
-                    <li>Recommend financial instruments based on their alignment with a user's stated investment preferences and risk requirements.</li>
-                </ul>
-                
-                <h1>5. Hybrid Approach</h1>
-                <ul>
-                    <li>Combine the recommendations from both collaborative filtering and content-based techniques to create a more comprehensive and accurate list of potential financial instruments for each trader.</li>
-                    <li>Weight the importance of each method based on factors such as the diversity of the user's portfolio, their risk tolerance, and the recency of their trading activity.</li>
-                </ul>
-                
-                <h1>6. Evaluation</h1>
-                <ul>
-                    <li>Measure the effectiveness of the recommendation system by comparing the performance of recommended financial instruments with a control group that did not receive any recommendations (A/B testing).</li>
-                    <li>Utilize metrics like precision, recall, F1-score, and mean absolute error to evaluate the performance of the hybrid approach.</li>
-                </ul>
-                
-                <h1>7. Iterative Improvement</h1>
-                <ul>
-                    <li>Continuously monitor the system's performance and make adjustments as necessary to improve the recommendations (e.g., adding new features or tweaking the weighting between collaborative filtering and content-based methods).</li>
-                    <li>Regularly update the data used for training to ensure that the recommendation system remains accurate and relevant.</li>
-                </ul>
-            </ul></li>
-        </ul>
-    </footer>
+    <!-- Getting started -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Getting started</span>
+          <h2 class="headline">Build it yourself.</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card reveal">
+            <h3 style="font-size:21px;margin-bottom:12px">Requirements</h3>
+            <ul style="margin:0;padding-left:18px;color:var(--text-2)">
+              <li>A C++ compiler (e.g. GCC) and the standard library</li>
+              <li>Python 3.13 with <code>yfinance</code></li>
+              <li>OCaml and dune for the statistical tests</li>
+              <li>Eigen and MPI for the quantum simulator</li>
+            </ul>
+          </div>
+          <div class="callout reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <div>
+              <p><strong>On macOS?</strong> To automate the email alerts, use the scripts in <code>macOS_scripts</code>. Put <code>auto.sh</code> somewhere in <code>/Users/&lt;you&gt;/</code> — not in Documents or Downloads, which macOS restricts. Otherwise you may see:</p>
+              <ul>
+                <li><code>Unload failed: 5: Input/output error</code> when loading the <code>.plist</code> with <code>launchctl</code></li>
+                <li><code>/bin/bash … operation not permitted</code> in the error log</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Roadmap -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Coming soon</span>
+          <h2 class="headline">On the roadmap.</h2>
+        </div>
+        <ul class="roadmap">
+          <li class="reveal"><span class="dot"></span><span>Link positions and portfolio</span><span class="meta">Library</span></li>
+          <li class="reveal"><span class="dot"></span><span>SABR stochastic volatility model</span><span class="meta">Models</span></li>
+          <li class="reveal"><span class="dot"></span><span>From the Ornstein–Uhlenbeck process to bond prices</span><span class="meta">Models</span></li>
+          <li class="reveal"><span class="dot"></span><span>Volume as a technical indicator for buy/sell signals</span><span class="meta">Signals</span></li>
+          <li class="reveal"><span class="dot"></span><span>Awesome Oscillator</span><span class="meta">Signals</span></li>
+          <li class="reveal"><span class="dot"></span><span>Bollinger Bands pattern recognition</span><span class="meta">Signals</span></li>
+          <li class="reveal"><span class="dot"></span><span>An epidemiological model of news propagation in banking — knowing who owns what</span><span class="meta">Research</span></li>
+          <li class="reveal"><span class="dot"></span><span>1D CNN for seasonality — Christmas rally, bonus periods</span><span class="meta">AI</span></li>
+          <li class="reveal">
+            <span class="dot"></span>
+            <details>
+              <summary>Hybrid instrument recommendation system for traders<span class="more">Details</span></summary>
+              <div class="detail-body">
+                <div style="grid-column:1/-1">
+                  <p>Recommend stocks, bonds and ETFs from other traders' performance and each trader's risk requirements, combining collaborative filtering with content-based techniques.</p>
+                </div>
+                <div><h4>1. Data collection</h4><ul><li>Historical price, volume, return and risk factors (volatility, beta).</li><li>Trader profiles: risk preference, objectives, allocation, history.</li></ul></div>
+                <div><h4>2. Preprocessing</h4><ul><li>Handle missing values, outliers and inconsistencies.</li><li>Normalise instruments; encode profiles as numerical vectors.</li></ul></div>
+                <div><h4>3. Collaborative filtering</h4><ul><li>Find similar traders with cosine similarity or Pearson correlation.</li><li>Recommend what performed well for the nearest neighbours (k-NN).</li></ul></div>
+                <div><h4>4. Content-based filtering</h4><ul><li>Match instrument features — sector, region, market cap — to stated preferences and risk.</li></ul></div>
+                <div><h4>5. Hybrid approach</h4><ul><li>Blend both lists, weighted by portfolio diversity, risk tolerance and trading recency.</li></ul></div>
+                <div><h4>6. Evaluation</h4><ul><li>A/B test against a control group.</li><li>Precision, recall, F1 and mean absolute error.</li></ul></div>
+                <div><h4>7. Iterative improvement</h4><ul><li>Monitor, add features, re-tune the blend and retrain on fresh data.</li></ul></div>
+              </div>
+            </details>
+            <span class="meta">AI</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <h4>Guillaume Amann</h4>
+          <p>Quantitative finance, statistical learning and software engineering. Imperial College London · ESTP Paris.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="page1.html">Finance</a></li>
+            <li><a href="page2.html">AI</a></li>
+            <li><a href="quantum.html">Quantum</a></li>
+            <li><a href="algo.html">Programming</a></li>
+            <li><a href="fund.html">Inicio Financial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33646196593">+33 6 46 19 65 93</a></li>
+            <li><a class="social-icon" href="https://www.linkedin.com/in/amannguillaume/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.3H2.6V6.1h2.3v7.2ZM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.7 8.2h-2.3V9.8c0-.8 0-1.9-1.2-1.9s-1.3.9-1.3 1.8v3.6H6.3V6.1h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.8Z"/></svg>LinkedIn</a></li>
+            <li><a class="social-icon" href="https://github.com/guillaume-amann" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Guillaume Amann</span>
+        <span>Inicio Financial is a proof of concept. Nothing on this site is investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>
