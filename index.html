@@ -1,90 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn how to optimize your HTML head for SEO with our comprehensive guide. Improve your site's visibility and click-through rates today!">
-    <meta property="image" content="docs/img/social-card.png">
-    <title>Guillaume Amann</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="/docs/img/logo.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/docs/img/logo.png">
-    <link rel="apple-touch-icon" href="/docs/img/logo.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guillaume Amann</title>
+  <meta name="description" content="Guillaume Amann — Imperial College London and ESTP Paris graduate working on quantitative finance, statistical learning and software engineering.">
+  <meta name="author" content="Guillaume Amann">
+  <meta name="theme-color" content="#000c47">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guillaume Amann">
+  <meta property="og:description" content="Quantitative finance, statistical learning and software engineering.">
+  <meta property="og:image" content="https://guillaume-amann.github.io/docs/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 
 <body>
-    <header class="header">
-        <div class="header-top">
-          <a href="index.html" class="brand">Guillaume<br>Amann</a>
-          <button class="hamburger" id="hamburger">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
-          </button>
-        </div>
-        <nav class="nav" id="nav">
-          <ul class="nav-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="page1.html">Finance</a></li>
-            <li><a href="page2.html">AI</a></li>
-            <li><a href="algo.html">Programming</a></li>
-          </ul>
-        </nav>
-      </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <main>
-        <div class="top">
-            <div class="part">
-                <h1>Who am I?</h1>
-                <p>Imperial College London and ESTP Paris graduate. Driven by a desire to venture off the beaten path, I focus on Statistical Learning, Quantitative Finance, and OOP.</p>
-            </div>
-            <div class="part">
-                <h1>What can I offer?</h1>
-                <p>With a strong commitment to rigor and precision, I bring expertise in designing and developing robust systems. Be it with C++, Python, or many else, I thrive on building scalable and efficient solutions.</p>  
+  <header class="global-nav is-overlay">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html">Guillaume Amann</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="page1.html">Finance</a></li>
+        <li><a href="page2.html">AI</a></li>
+        <li><a href="quantum.html">Quantum</a></li>
+        <li><a href="algo.html">Programming</a></li>
+        <li><a href="fund.html">Fund</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Quantitative Finance · Statistical Learning · Software Engineering</span>
+        <h1>Guillaume Amann</h1>
+        <p class="lede">Imperial College London and ESTP Paris graduate, driven by a desire to venture off the beaten path.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="fund.html">Explore Inicio Financial</a>
+          <a class="more" href="#cv">Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who / what -->
+    <section class="section">
+      <div class="container statement-grid">
+        <div class="statement reveal">
+          <h2>Who am I?</h2>
+          <p>Imperial College London and ESTP Paris graduate. Driven by a desire to venture off the beaten path, I focus on <strong>Statistical Learning</strong>, <strong>Quantitative Finance</strong> and <strong>object-oriented programming</strong>.</p>
+        </div>
+        <div class="statement reveal">
+          <h2>What can I offer?</h2>
+          <p>A strong commitment to rigour and precision, and expertise in designing and developing robust systems. Be it with C++, Python or many others, I thrive on building <strong>scalable and efficient solutions</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore -->
+    <section class="section section-alt" aria-labelledby="explore-title">
+      <div class="container-wide">
+        <div class="section-head">
+          <span class="eyebrow">Explore</span>
+          <h2 class="headline" id="explore-title">The work, end to end.</h2>
+        </div>
+
+        <div class="tiles">
+          <a class="tile reveal" href="page1.html">
+            <img src="assets/img/tile-finance.jpg" alt="" loading="lazy">
+            <span class="tile-eyebrow">Finance</span>
+            <h3>Equity research.</h3>
+            <p>Stock pitches written for Queen's Tower Capital, Imperial's student-led fund.</p>
+            <span class="more">Learn more</span>
+          </a>
+          <a class="tile reveal" href="page2.html">
+            <img src="assets/img/tile-ai.jpg" alt="" loading="lazy">
+            <span class="tile-eyebrow">AI</span>
+            <h3>Statistical &amp; machine learning.</h3>
+            <p>Causal inference for transit networks, and deep learning with the World Bank.</p>
+            <span class="more">Learn more</span>
+          </a>
+          <a class="tile reveal" href="quantum.html">
+            <img src="assets/img/tile-quantum.jpg" alt="" loading="lazy">
+            <span class="tile-eyebrow">Quantum</span>
+            <h3>A quantum simulator.</h3>
+            <p>QAOA on eight qubits to buy electricity at the lowest cost — on ideal and noisy hardware.</p>
+            <span class="more">Learn more</span>
+          </a>
+          <a class="tile reveal" href="algo.html">
+            <img src="assets/img/tile-code.jpg" alt="" loading="lazy">
+            <span class="tile-eyebrow">Programming</span>
+            <h3>A quant library.</h3>
+            <p>C++, Python and OCaml — from option pricing to a quantum simulator.</p>
+            <span class="more">Learn more</span>
+          </a>
+        </div>
+
+        <div class="feature-fund reveal">
+          <div>
+            <span class="tag">New · Proof of concept</span>
+            <span class="wordmark">Inicio<br>Financial</span>
+            <p style="margin-top:22px">What my own fund would look like to a client: a private portal with a personalised view of performance, holdings and activity.</p>
+            <div class="actions">
+              <a class="btn btn-light" href="fund.html">Sign in</a>
+              <a class="more" href="dashboard.html?preview=1">View the demo</a>
             </div>
           </div>
-
-        <div class="container">
-            <a href="page1.html" class="section"><img src="docs/img/convert.jpg" alt="Image 1"><span class="text">Finance</span></a>
-            <a href="page2.html" class="section"><img src="docs/img/image2.jpg" alt="Image 2"><span class="text">AI</span></a>
-            <a href="algo.html" class="section"><img src="docs/img/image3.jpg" alt="Image 3"><span class="text">Programming</span></a>
-        </div>
-    </main>
-
-    <footer>
-        <div class="footer-left">
-            <h1 class="clickable" onclick="flipImage()">CV: UK or Fr</h1>
-            <div class="cv-container" onclick="downloadPDF()">
-                <div class="flip-card">
-                    <img src="docs/img/res.png" alt="Front Image" class="front">
-                    <img src="docs/img/cv.png" alt="Back Image" class="back">
-                </div>
+          <div class="mini-dash" aria-hidden="true" data-mini-dash>
+            <div class="mini-label">Position value · sample data</div>
+            <div class="mini-value" data-mini="value">€19,114.69</div>
+            <div class="mini-delta" data-mini="delta">▲ €4,114.69 (27.4%) on net invested</div>
+            <svg viewBox="0 0 300 90" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="mini-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#8fb3ff" stop-opacity="0.45"/>
+                  <stop offset="1" stop-color="#8fb3ff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path data-mini="area" d="M0,70 C20,66 30,72 45,62 S70,50 85,54 S110,40 125,44 S150,30 165,36 S190,22 205,26 S235,14 250,18 S280,8 300,6 L300,90 L0,90 Z" fill="url(#mini-fill)"/>
+              <path data-mini="line" d="M0,70 C20,66 30,72 45,62 S70,50 85,54 S110,40 125,44 S150,30 165,36 S190,22 205,26 S235,14 250,18 S280,8 300,6" fill="none" stroke="#bcd0ff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="mini-row">
+              <div class="mini-chip">Fund YTD<b data-mini="ytd">+5.9%</b></div>
+              <div class="mini-chip">Volatility<b data-mini="vol">13.0%</b></div>
+              <div class="mini-chip">Sharpe<b data-mini="sharpe">0.69</b></div>
             </div>
+          </div>
         </div>
-        <div class="footer-right">
-            <h1>Coming soon</h1>
-            <ul class="hidden">
-                <!-- <li>Inicio : Entertainment + Eventim + freight</li> -->
-                <!-- <li>Social Card</li> -->
-                <li>Portfolio -- link Position and Portfolio</li>
-                <li>SABR model</li>
-                <li>add volume as technical indicator to trigger BUY/SELL signals</li>
-                <li>Awesome Oscillator</li>
-                <li>Bollinger Bands Pattern Recognition</li>
-                <!-- <li>Ornstein Uhlenbeck model (to price bonds)</li>
-                <li>Epidemiological approach to news propagation in banking (knowing who owns what)</li> -->
-                <li>1D CNN -- christmas bull, seasonality, bonus period, etc.</li>
-            </ul>
+      </div>
+    </section>
 
-            <h1>Contact</h1>
-            <p>Tel: <a href="tel:+33646196593" class="footer-link">+33(0)646196593</a></p>
-            <p><a href="https://www.linkedin.com/in/amannguillaume/" target="_blank" class="footer-link">
-                <img src="docs/img/lin.png" class="footer-logo">LinkedIn</a></p>
-            <p><a href="https://github.com/guillaume-amann" target="_blank" class="footer-link">
-                <img src="docs/img/git.png" class="footer-logo"> GitHub</a></p>
+    <!-- CV -->
+    <section class="section" id="cv" aria-labelledby="cv-title">
+      <div class="container cv-grid">
+        <div>
+          <span class="eyebrow">Résumé</span>
+          <h2 class="headline" id="cv-title">Two languages.<br>One page.</h2>
+          <p class="lede">Available in English and French. Pick one, then open the page to read it in full.</p>
+          <div class="segmented" role="group" aria-label="CV language">
+            <button type="button" data-cv-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-cv-lang="fr" aria-pressed="false">Français</button>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="docs/pdf/ResumeAMANN.pdf" download data-cv-download>Download PDF</a>
+          </div>
         </div>
-    </footer>
-    
-    <script src="script.js"></script>
+        <a class="flip" href="docs/pdf/ResumeAMANN.pdf" target="_blank" rel="noopener" data-cv-flip>
+          <span class="flip-inner">
+            <img class="front" src="assets/img/cv-en.png" alt="Preview of the English résumé" loading="lazy">
+            <img class="back" src="assets/img/cv-fr.png" alt="Aperçu du CV en français" loading="lazy">
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section section-alt" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Coming soon</span>
+          <h2 class="headline" id="roadmap-title">On the roadmap.</h2>
+        </div>
+        <ul class="roadmap">
+          <li class="reveal"><span class="dot"></span><span>Link positions and portfolio</span><span class="meta">Library</span></li>
+          <li class="reveal"><span class="dot"></span><span>SABR stochastic volatility model</span><span class="meta">Models</span></li>
+          <li class="reveal"><span class="dot"></span><span>Volume as a technical indicator for buy/sell signals</span><span class="meta">Signals</span></li>
+          <li class="reveal"><span class="dot"></span><span>Awesome Oscillator</span><span class="meta">Signals</span></li>
+          <li class="reveal"><span class="dot"></span><span>Bollinger Bands pattern recognition</span><span class="meta">Signals</span></li>
+          <li class="reveal"><span class="dot"></span><span>1D CNN for seasonality — Christmas rally, bonus periods</span><span class="meta">AI</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <h4>Guillaume Amann</h4>
+          <p>Quantitative finance, statistical learning and software engineering. Imperial College London · ESTP Paris.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="page1.html">Finance</a></li>
+            <li><a href="page2.html">AI</a></li>
+            <li><a href="quantum.html">Quantum</a></li>
+            <li><a href="algo.html">Programming</a></li>
+            <li><a href="fund.html">Inicio Financial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+33646196593">+33 6 46 19 65 93</a></li>
+            <li><a class="social-icon" href="https://www.linkedin.com/in/amannguillaume/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4A2.4 2.4 0 0 0 0 2.4v11.2A2.4 2.4 0 0 0 2.4 16h11.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 13.6 0ZM4.9 13.3H2.6V6.1h2.3v7.2ZM3.7 5.1a1.3 1.3 0 1 1 0-2.7 1.3 1.3 0 0 1 0 2.7Zm9.7 8.2h-2.3V9.8c0-.8 0-1.9-1.2-1.9s-1.3.9-1.3 1.8v3.6H6.3V6.1h2.2v1h.1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3.8Z"/></svg>LinkedIn</a></li>
+            <li><a class="social-icon" href="https://github.com/guillaume-amann" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Guillaume Amann</span>
+        <span>Inicio Financial is a proof of concept. Nothing on this site is investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/mini-dash.js"></script>
 </body>
 </html>
