@@ -1,7 +1,8 @@
 // Data for the demo dashboard (no sign-in, no Supabase call from the browser).
-// loadDemoData() shows the fund's real track record from assets/data/demo.json; the
-// deterministic random walk below (same formula as supabase/seed.sql) is its fallback.
-// The fallback holdings are the model portfolio from AlgoTrading/PortfolioOptimisation.
+// loadDemoData() shows the Demo account from assets/data/demo.json: the fund's real track
+// record, its holdings and the account's real subscriptions. The deterministic random walk
+// below (same formula as supabase/seed.sql) is only a fallback, with illustrative holdings
+// (the model portfolio from AlgoTrading/PortfolioOptimisation) and subscriptions.
 
 export const MODEL_HOLDINGS = [
   { ticker: 'TSLA', name: 'Tesla', region: 'North America', asset_class: 'Equity', weight: 0.07 },
@@ -53,16 +54,18 @@ export function buildSampleData(today = new Date(), seed = 90) {
   return guestAccount(nav, MODEL_HOLDINGS);
 }
 
-// The demo's Guest: two illustrative subscriptions, one at inception and a top-up about a
-// year before the last NAV (the same ones supabase/seed.sql's sign-up trigger creates).
-function guestAccount(nav, holdings) {
+// The Demo account (shown as "Guest"). Without its real transactions: two illustrative
+// subscriptions, one at inception and a top-up about a year before the last NAV.
+function guestAccount(nav, holdings, transactions = []) {
   const first = nav[0];
-  const lastTime = Date.parse(nav[nav.length - 1].date);
-  const topUp = nav.find((p) => Date.parse(p.date) >= lastTime - 365 * 86400000) || first;
-  const transactions = [
-    { trade_date: first.date, type: 'subscription', amount: 10000, units: 10000 / first.nav },
-    { trade_date: topUp.date, type: 'subscription', amount: 5000, units: 5000 / topUp.nav },
-  ];
+  if (!transactions.length) {
+    const lastTime = Date.parse(nav[nav.length - 1].date);
+    const topUp = nav.find((p) => Date.parse(p.date) >= lastTime - 365 * 86400000) || first;
+    transactions = [
+      { trade_date: first.date, type: 'subscription', amount: 10000, units: 10000 / first.nav },
+      { trade_date: topUp.date, type: 'subscription', amount: 5000, units: 5000 / topUp.nav },
+    ];
+  }
 
   return {
     user: { email: 'guest@example.com' },
@@ -73,9 +76,9 @@ function guestAccount(nav, holdings) {
   };
 }
 
-// The fund's real NAV, benchmark and holdings, refreshed every weekday from Supabase by
-// .github/workflows/demo-data.yml (tools/build_demo_data.py). Falls back to the random walk
-// above when the file is missing or unreadable (e.g. opened from file://).
+// The Demo account, refreshed every weekday from Supabase by .github/workflows/demo-data.yml
+// (tools/build_demo_data.py). Falls back to the random walk above when the file is missing
+// or unreadable (e.g. opened from file://).
 const DEMO_URL = new URL('../data/demo.json', import.meta.url);
 
 export async function loadDemoData(today = new Date()) {
@@ -84,7 +87,8 @@ export async function loadDemoData(today = new Date()) {
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data.nav) && data.nav.length > 1) {
-        return guestAccount(data.nav, Array.isArray(data.holdings) && data.holdings.length ? data.holdings : MODEL_HOLDINGS);
+        const holdings = Array.isArray(data.holdings) && data.holdings.length ? data.holdings : MODEL_HOLDINGS;
+        return guestAccount(data.nav, holdings, Array.isArray(data.transactions) ? data.transactions : []);
       }
     }
   } catch {

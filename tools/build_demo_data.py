@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Write assets/data/demo.json: the fund's real NAV, benchmark and holdings, for the public demo.
+"""Write assets/data/demo.json: the Demo account, for the public demo.
 
-The no-sign-in preview (dashboard.html?preview=1) and the home-page card read this file,
-so anyone can see the real track record. It holds no client data: the preview keeps its
-illustrative EUR 10,000 + 5,000 subscriptions (assets/js/sample-data.js).
+The no-sign-in preview (dashboard.html?preview=1) and the home-page card read this file:
+the fund's real NAV and benchmark, its holdings, and the Demo account's subscriptions and
+redemptions (profiles.is_demo, set by AlgoTrading's publish_track_record.py). Those amounts
+become public: that is the point of the Demo account. No other client's data is read.
 
     SUPABASE_PROJECT_ID=... SUPABASE_DB_PASSWORD=... python3 tools/build_demo_data.py
     SUPABASE_DB_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres python3 tools/build_demo_data.py
@@ -51,10 +52,17 @@ def main() -> int:
                        order by h.weight desc, a.symbol""")
         holdings = [{"ticker": s, "name": n, "region": r, "asset_class": c, "weight": w}
                     for s, n, r, c, w in cur.fetchall()]
+        cur.execute("""select t.trade_date::text, t.type, t.amount::float, t.units::float
+                       from public.client_transactions t join public.profiles p on p.id = t.user_id
+                       where p.is_demo order by t.trade_date, t.id""")
+        transactions = [{"trade_date": d, "type": k, "amount": a, "units": u} for d, k, a, u in cur.fetchall()]
     if not nav:
         sys.exit("error: fund_nav is empty; nothing written")
 
-    data = {"source": "Supabase fund_nav and fund_holdings", "nav": nav, "holdings": holdings}
+    if not transactions:
+        print("warning: no Demo account (profiles.is_demo); the preview will use illustrative subscriptions")
+    data = {"source": "Supabase: fund_nav, fund_holdings, the Demo account's client_transactions",
+            "nav": nav, "holdings": holdings, "transactions": transactions}
     out = Path(args.out)
     old = json.loads(out.read_text()) if out.exists() else {}
     if {k: old.get(k) for k in data} == data:
@@ -62,7 +70,8 @@ def main() -> int:
         return 0
     data["generated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n")
-    print(f"wrote {out}: {len(nav)} NAV days ({nav[0]['date']} .. {nav[-1]['date']}), {len(holdings)} holdings")
+    print(f"wrote {out}: {len(nav)} NAV days ({nav[0]['date']} .. {nav[-1]['date']}), {len(holdings)} holdings, "
+          f"{len(transactions)} Demo account transactions")
     return 0
 
 

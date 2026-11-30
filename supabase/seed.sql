@@ -85,14 +85,7 @@ from model join asset using (symbol);
 
 -- ---------------------------------------------------------------- existing users
 
--- Accounts created before the NAV existed got no opening position.
--- Give each of them a €10,000 subscription at inception:
-insert into public.client_transactions (user_id, trade_date, type, amount, units)
-select u.id, f.first_date, 'subscription', 10000, round(10000 / public.nav_on(f.first_date), 6)
-from auth.users u
-cross join (select min(date) as first_date from public.fund_nav) f
-where not exists (select 1 from public.client_transactions t where t.user_id = u.id);
-
+-- Every account has a profile. New accounts start empty: no opening position.
 insert into public.profiles (id)
 select id from auth.users
 on conflict (id) do nothing;

@@ -76,13 +76,14 @@ it by hand if the paper changes.
 
 ## Demo data (public preview)
 
-`dashboard.html?preview=1` and the home-page card show the fund's real track record without
-sign-in: `assets/data/demo.json` holds the NAV, the MSCI World benchmark and the holdings that
-AlgoTrading publishes to Supabase (its *Market data* workflow, weekdays 22:30 UTC). The
-*Demo data* workflow (`.github/workflows/demo-data.yml`, 23:45 UTC, or *Run workflow*) rebuilds
-the file with `tools/build_demo_data.py` and commits it when it changed. It contains no client
-data: the preview's Guest keeps illustrative €10,000 + €5,000 subscriptions. Without the file
-the preview falls back to the random walk of `sample-data.js`.
+`dashboard.html?preview=1` and the home-page card show the Demo account (greeted as "Guest")
+without sign-in: `assets/data/demo.json` holds the fund's NAV, the MSCI World benchmark, the
+holdings and the Demo account's subscriptions, which AlgoTrading publishes to Supabase (its
+*Market data* workflow, weekdays 22:30 UTC). The *Demo data* workflow
+(`.github/workflows/demo-data.yml`, 23:45 UTC, or *Run workflow*) rebuilds the file with
+`tools/build_demo_data.py` and commits it when it changed. Those amounts are public by design;
+no other client's data is read. Without the file the preview falls back to the random walk of
+`sample-data.js` with illustrative €10,000 + €5,000 subscriptions.
 
 ## Architecture map (Programming page)
 

@@ -40,8 +40,8 @@ If a migration was applied by hand in the SQL editor, record it so CI doesn't ru
 
 1. **Authentication → Users → Add user → Create new user**: enter their email and a password,
    tick *Auto Confirm User*.
-2. The `on_auth_user_created` trigger creates their profile and an opening position
-   (€10,000 at inception + €5,000 a year before the latest NAV), so the dashboard is never empty.
+2. The `on_auth_user_created` trigger creates their profile. The account starts empty: no
+   opening position, so the dashboard shows "No subscriptions yet" until you add one.
 3. Personalise them in the SQL editor:
 
    ```sql
@@ -59,14 +59,14 @@ If a migration was applied by hand in the SQL editor, record it so CI doesn't ru
 
 | Table | Who can read | Contents |
 |---|---|---|
-| `profiles` | the client themself | name, company |
+| `profiles` | the client themself | name, company, `is_demo` (the Demo account the public preview shows) |
 | `client_transactions` | the client themself | subscriptions and redemptions (amount in EUR, units) and the asset traded (`asset_id`, the fund by default) |
-| `fund_nav` | any signed-in client | daily NAV per unit (base 100) and the MSCI World benchmark: the Guest demo client's real track record |
+| `fund_nav` | any signed-in client | daily NAV per unit (base 100) and the MSCI World benchmark: the Demo account's real track record |
 | `fund_holdings` | any signed-in client | the fund's positions at the latest close, one row per `asset_id` |
 | `assets` | any signed-in client | every instrument and its currency: equities, ETFs, the fund itself (`INICIO`), cash (`EUR`, `USD`), exchange rates (`EURUSD=X`), options (underlying, call/put, strike, expiry), bonds (coupon, maturity) |
 | `asset_prices` | any signed-in client | daily bars in the asset's currency: open/high/low/close, adjusted close, volume |
 | `option_quotes` | any signed-in client | option-chain snapshots: last, bid/ask, volume, open interest, implied volatility |
-| `portfolio_trades` | the client themself | the client's trades (one portfolio per client), with the currency of their amount; the Guest demo client owns the AlgoTrading history |
+| `portfolio_trades` | the client themself | the client's trades (one portfolio per client), with the currency of their amount; the Demo account owns the AlgoTrading history |
 
 Row Level Security is on for every table and there are no write policies, so the public
 API is read-only. Changes go through the SQL editor, the Table Editor, or a server-side
@@ -88,12 +88,13 @@ local or fresh project. In production, AlgoTrading writes them every weekday (it
 data* workflow, see its README):
 
 - `sync_market_data.py` keeps `assets`, `asset_prices` and the exchange rates current;
-- `publish_track_record.py` turns all of the Guest demo client's trades, valued in EUR at
-  each day's rate, into the fund: `fund_nav` (time-weighted, base 100 on the first
-  trade, with the benchmark), the Guest's `client_transactions` (the money actually invested,
-  so its dashboard shows the real value), and `fund_holdings` (today's positions). Every other
-  client's units are recomputed at that NAV, and subscriptions dated before it starts move to
-  its first day.
+- `publish_track_record.py` turns all of the Demo account's trades, valued in EUR at each
+  day's rate, into the fund: `fund_nav` (time-weighted, base 100 on the first trade, with the
+  benchmark), `fund_holdings` (today's positions), and the Demo account's
+  `client_transactions` (the money its trades put in, plus €10,000 at inception and €5,000 a
+  year ago, so its dashboard shows its value). It flags that account `profiles.is_demo`.
+  Every other client's units are recomputed at that NAV, and subscriptions dated before it
+  starts move to its first day.
 
 So don't edit `fund_nav` or `fund_holdings` by hand: the next run replaces them. Record
 trades instead, and the next run reflects them:
